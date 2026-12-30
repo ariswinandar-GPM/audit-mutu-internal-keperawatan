@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checklist Kelengkapan Dokumen Akreditasi — D-III Keperawatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root {
+  --navy: #0B1F3A; --navy-2: #163A5C; --navy-3: #1E4976;
+  --teal: #0D9488; --teal-dark: #0F766E; --teal-light: #14B8A6;
+  --gold: #D97706; --gold-light: #F59E0B; --amber-glow: #FBBF24;
+  --bg: #F1F5F9; --card: #FFFFFF;
+  --ink: #0F172A; --ink-2: #1E293B; --muted: #64748B; --muted-2: #94A3B8;
+  --border: #E2E8F0; --border-2: #CBD5E1;
+  --ok: #15803D; --ok-2: #16A34A; --ok-bg: #DCFCE7;
+  --warn: #B45309; --warn-2: #F59E0B; --warn-bg: #FEF3C7;
+  --bad: #B91C1C; --bad-2: #DC2626; --bad-bg: #FEE2E2;
+  --na: #475569; --na-bg: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 10px 30px -12px rgba(15,41,66,0.18);
+  --shadow-lg: 0 20px 50px -18px rgba(15,41,66,0.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(1200px 500px at 10% -10%, rgba(13,148,136,0.14), transparent 60%), radial-gradient(900px 400px at 95% 0%, rgba(245,158,11,0.10), transparent 60%), linear-gradient(180deg, #E8EEF5 0%, var(--bg) 320px);
+  color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+.container { max-width: 1240px; margin: 0 auto; padding: 24px 18px 80px; }
+.hero { position: relative; background: radial-gradient(600px 240px at 90% 20%, rgba(251,191,36,0.22), transparent 70%), radial-gradient(500px 220px at 15% 110%, rgba(20,184,166,0.28), transparent 70%), linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, var(--teal-dark) 100%); color: #fff; border-radius: 22px; padding: 32px 34px; box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--teal-light) 0%, var(--amber-glow) 50%, var(--teal-light) 100%); }
+.hero-top { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge { font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px; }
+.badge.gold { background: rgba(245,158,11,0.22); border-color: rgba(251,191,36,0.6); color: #FEF3C7; }
+h1 { margin: 0 0 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(22px,2.8vw,32px); letter-spacing: -0.025em; font-weight: 800; line-height: 1.15; }
+.hero p { margin: 0; color: rgba(255,255,255,0.86); font-size: 14px; max-width: 760px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; font-weight: 600; font-size: 13px; padding: 10px 15px; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px; }
+button:active { transform: scale(0.97); }
+.btn-light { background: #fff; color: var(--navy); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.btn-light:hover { background: #F8FAFC; }
+.btn-teal { background: var(--teal); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.35); }
+.btn-teal:hover { background: var(--teal-dark); }
+.btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(6px); }
+.btn-ghost:hover { background: rgba(255,255,255,0.22); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-top: 20px; }
+.card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+.card-title .accent { width: 4px; height: 18px; background: linear-gradient(180deg, var(--teal) 0%, var(--gold-light) 100%); border-radius: 999px; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+.field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+.field input, .field select, textarea { width: 100%; border: 1.5px solid var(--border-2); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; color: var(--ink); background: #F8FAFC; transition: all 0.15s ease; }
+.field input:focus, .field select:focus, textarea:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(13,148,136,0.14); }
+.dash-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 20px; }
+@media (max-width: 920px) { .dash-grid { grid-template-columns: 1fr; } }
+.stats-wrap { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.donut-box { position: relative; width: 148px; height: 148px; flex: 0 0 148px; filter: drop-shadow(0 6px 14px rgba(13,148,136,0.18)); }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.donut-pct { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -0.02em; }
+.donut-sub { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(130px,1fr)); gap: 10px; flex: 1; min-width: 240px; }
+.kpi { position: relative; background: linear-gradient(135deg,#F8FAFC 0%,#F1F5F9 100%); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; overflow: hidden; }
+.kpi::before { content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--muted-2); }
+.kpi[data-kind="ok"]::before { background: var(--ok-2); }
+.kpi[data-kind="warn"]::before { background: var(--warn-2); }
+.kpi[data-kind="bad"]::before { background: var(--bad-2); }
+.kpi[data-kind="active"]::before { background: var(--teal); }
+.kpi .num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; }
+.kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.kpi .ico { position: absolute; top: 10px; right: 12px; font-size: 14px; opacity: 0.45; }
+.pie-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.seg-toggle { display: inline-flex; background: #EEF2F6; padding: 3px; border-radius: 10px; gap: 2px; border: 1px solid var(--border); }
+.seg-toggle button { padding: 6px 11px; font-size: 12px; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 600; }
+.seg-toggle button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(15,41,66,0.1); }
+.pie-body { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; position: relative; }
+@media (max-width: 540px) { .pie-body { grid-template-columns: 1fr; justify-items: center; } }
+.pie-slice { cursor: pointer; transition: all 0.2s cubic-bezier(.34,1.56,.64,1); transform-origin: 100px 100px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08)); }
+.pie-slice:hover { transform: scale(1.06); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18)); }
+.pie-tooltip { position: fixed; z-index: 60; background: var(--navy); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; pointer-events: none; box-shadow: 0 10px 24px rgba(15,41,66,0.32); display: none; white-space: nowrap; }
+.legend-list { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+.legend-item { display: flex; flex-direction: column; gap: 5px; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: all 0.14s ease; }
+.legend-item:hover, .legend-item.active-filter { background: #F1F5F9; border-color: var(--border-2); }
+.legend-item.active-filter { background: #ECFEFF; border-color: var(--teal); }
+.legend-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 500; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 0 2px rgba(255,255,255,0.9),0 2px 4px rgba(0,0,0,0.1); }
+.bar-bg { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 24px; background: #E2E8F0; padding: 6px; border-radius: 14px; }
+@media (max-width: 920px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
+.tab-btn { background: transparent; color: var(--muted); padding: 10px 12px; border-radius: 10px; text-align: left; position: relative; overflow: hidden; }
+.tab-btn:hover:not(.active) { background: rgba(255,255,255,0.5); color: var(--ink-2); }
+.tab-btn.active { background: #fff; color: var(--navy); box-shadow: 0 3px 12px rgba(15,41,66,0.1); }
+.tab-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tab-label { font-weight: 600; font-size: 12.5px; }
+.tab-counter { font-size: 10.5px; font-weight: 700; color: var(--muted); background: #F1F5F9; padding: 2px 7px; border-radius: 999px; }
+.tab-btn.active .tab-counter { background: var(--teal); color: #fff; }
+.tab-progress { margin-top: 6px; height: 3px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.tab-progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%); border-radius: 999px; transition: width 0.4s ease; }
+.filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 18px 0 12px; padding: 10px 14px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 12px; backdrop-filter: blur(6px); }
+.filter-note { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+/* Sub-criterion header & expandable panels */
+.subcrit-block { margin: 20px 0 10px; background: linear-gradient(90deg, rgba(13,148,136,0.08) 0%, transparent 100%); border-left: 4px solid var(--teal); border-radius: 10px; overflow: hidden; }
+.subcrit-head { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.subcrit-id { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 14px; font-weight: 800; color: var(--teal-dark); letter-spacing: -0.01em; }
+.subcrit-title { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); flex: 1; min-width: 200px; }
+.subcrit-stat { font-size: 11.5px; font-weight: 700; color: var(--muted); background: #fff; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+.subcrit-tools { display: flex; gap: 4px; flex-wrap: wrap; }
+.sc-chip { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all 0.14s ease; }
+.sc-chip:hover { background: #F1F5F9; color: var(--navy); border-color: var(--border-2); }
+.sc-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.subcrit-detail { display: none; padding: 0 16px 14px; }
+.subcrit-detail.open { display: block; animation: fadeIn 0.2s ease; }
+.detail-section { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+.detail-head { font-size: 11.5px; font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.detail-text { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.detail-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.detail-list li { margin-bottom: 4px; }
+
+/* Item card */
+.item-card { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--muted-2); border-radius: 13px; padding: 16px 18px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(15,41,66,0.04); animation: fadeIn 0.3s ease; }
+.item-card:hover { box-shadow: 0 8px 22px rgba(15,41,66,0.09); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.item-card[data-status="Lengkap"] { border-left-color: var(--ok-2); background: linear-gradient(90deg, rgba(34,197,94,0.03) 0%, #fff 20%); }
+.item-card[data-status="Perlu Revisi"] { border-left-color: var(--warn-2); background: linear-gradient(90deg, rgba(245,158,11,0.04) 0%, #fff 20%); }
+.item-card[data-status="Belum Ada"] { border-left-color: var(--bad-2); background: linear-gradient(90deg, rgba(220,38,38,0.03) 0%, #fff 20%); }
+.item-card[data-status="N/A"] { border-left-color: #64748B; }
+.item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.item-main { flex: 1; min-width: 240px; }
+.elemen-id { display: inline-flex; align-items: center; gap: 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--teal-dark); background: #CCFBF1; padding: 3px 10px; border-radius: 999px; margin-bottom: 7px; letter-spacing: 0.02em; }
+.item-question { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; line-height: 1.55; font-weight: 500; }
+.pemenuhan-toggle { background: none; border: none; color: var(--teal-dark); font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 3px 0; display: inline-flex; align-items: center; gap: 4px; }
+.pemenuhan-toggle:hover { color: var(--teal); }
+.pemenuhan-box { display: none; margin-top: 8px; padding: 10px 12px; background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 100%); border: 1px solid #99F6E4; border-radius: 10px; }
+.pemenuhan-box.open { display: block; animation: fadeIn 0.18s ease; }
+.pemenuhan-head { font-size: 10.5px; font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.pemenuhan-list { margin: 0; padding-left: 20px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+.pemenuhan-list li { margin-bottom: 4px; }
+
+.pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.status-pill { padding: 6px 11px; font-size: 11.5px; font-weight: 600; border-radius: 999px; background: #F1F5F9; color: #475569; border: 1.5px solid var(--border-2); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.status-pill:hover { border-color: var(--muted); }
+.status-pill.active { box-shadow: 0 2px 6px rgba(0,0,0,0.08); transform: translateY(-1px); }
+.status-pill.active[data-val="Lengkap"] { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+.status-pill.active[data-val="Perlu Revisi"] { background: var(--warn-bg); color: var(--warn); border-color: #FCD34D; }
+.status-pill.active[data-val="Belum Ada"] { background: var(--bad-bg); color: var(--bad); border-color: #FCA5A5; }
+.status-pill.active[data-val="N/A"] { background: var(--na-bg); color: var(--na); border-color: #94A3B8; }
+.item-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+@media (max-width: 640px) { .item-fields { grid-template-columns: 1fr; } }
+.mini-field label { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.mini-field input, .mini-field textarea { width: 100%; border: 1.5px solid var(--border-2); border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; color: var(--ink); background: #F8FAFC; transition: all 0.15s ease; }
+.mini-field input:focus, .mini-field textarea:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+.mini-field textarea { min-height: 42px; resize: vertical; }
+/* File upload UI */
+.file-upload-area { margin-top: 10px; padding: 12px; background: linear-gradient(135deg, #F0FDFA 0%, #ECFEFF 100%); border: 1px dashed #99F6E4; border-radius: 10px; }
+.file-upload-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.file-upload-title { font-size: 11px; font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: 0.06em; }
+.file-upload-label { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; background: var(--teal); color: #fff; font-size: 11.5px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+.file-upload-label:hover { background: var(--teal-dark); }
+.file-upload-label input { display: none; }
+.file-list { display: flex; flex-direction: column; gap: 5px; }
+.file-list:empty::after { content: "Belum ada dokumen diupload."; color: var(--muted); font-size: 12px; font-style: italic; padding: 4px 0; }
+.file-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; background: #fff; border: 1px solid #99F6E4; border-radius: 8px; font-size: 12px; animation: fadeIn 0.2s ease; }
+.file-chip .file-info { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; overflow: hidden; }
+.file-chip .name { color: var(--navy); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-chip .size { color: var(--muted); font-size: 11px; white-space: nowrap; background: #F1F5F9; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+.file-chip .remove { background: transparent; border: none; color: var(--bad-2); cursor: pointer; font-size: 13px; padding: 2px 6px; border-radius: 6px; transition: all 0.14s ease; }
+.file-chip .remove:hover { background: var(--bad-bg); color: var(--bad); }
+.file-ico { font-size: 14px; color: var(--teal-dark); }
+
+/* Snapshot & History UI */
+.modal.wide { max-width: 680px; }
+.modal-list { max-height: 60vh; overflow-y: auto; padding-right: 4px; margin: 10px 0 18px; }
+.modal-list::-webkit-scrollbar { width: 8px; }
+.modal-list::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+.snapshot-card { background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; animation: fadeIn 0.2s ease; }
+.snap-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.snap-time { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--navy); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.snap-time .ico { font-size: 14px; }
+.snap-label { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; }
+.snap-label.empty { color: var(--muted-2); }
+.snap-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.snap-stat { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+.snap-stat.ok { background: var(--ok-bg); color: var(--ok); }
+.snap-stat.warn { background: var(--warn-bg); color: var(--warn); }
+.snap-stat.bad { background: var(--bad-bg); color: var(--bad); }
+.snap-stat.total { background: #E0F2FE; color: #075985; }
+.snap-stat.files { background: #F3E8FF; color: #6B21A8; }
+.snap-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.snap-btn { padding: 6px 12px; font-size: 11.5px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-2); background: #fff; color: var(--ink); transition: all 0.14s ease; }
+.snap-btn:hover { background: #F1F5F9; border-color: var(--muted-2); }
+.snap-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+.snap-btn.primary:hover { background: var(--teal-dark); }
+.snap-btn.danger { color: var(--bad-2); border-color: #FCA5A5; }
+.snap-btn.danger:hover { background: var(--bad-bg); }
+.snap-id { font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted-2); margin-top: 4px; }
+.modal-input { width: 100%; border: 1.5px solid var(--border-2); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; background: #F8FAFC; margin-bottom: 14px; }
+.modal-input:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(13,148,136,0.14); }
+.empty-snap { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 13px; background: #F8FAFC; border: 1px dashed var(--border-2); border-radius: 12px; }
+.empty-snap .ico { font-size: 32px; margin-bottom: 6px; opacity: 0.5; }
+/* Hasil Akhir Kategori */
+.result-card {
+  position: relative;
+  margin-top: 20px;
+  padding: 26px 30px;
+  border-radius: 20px;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.4s ease;
+}
+.result-card.cat-belum { background: radial-gradient(500px 220px at 90% 10%, rgba(255,255,255,0.15), transparent 60%), linear-gradient(135deg, #64748B 0%, #475569 60%, #334155 100%); }
+.result-card.cat-baik { background: radial-gradient(500px 220px at 90% 10%, rgba(255,255,255,0.15), transparent 60%), linear-gradient(135deg, #1E40AF 0%, #2563EB 60%, #0D9488 100%); }
+.result-card.cat-baiksekali { background: radial-gradient(500px 220px at 90% 10%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(135deg, #065F46 0%, #15803D 50%, #16A34A 100%); }
+.result-card.cat-unggul { background: radial-gradient(500px 220px at 90% 10%, rgba(255,215,0,0.22), transparent 60%), linear-gradient(135deg, #78350F 0%, #D97706 45%, #F59E0B 85%, #FBBF24 100%); }
+.result-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.25) 100%); }
+.result-grid { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; position: relative; z-index: 1; }
+@media (max-width: 720px) { .result-grid { grid-template-columns: 1fr; text-align: center; } }
+.result-trophy { font-size: 64px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); line-height: 1; }
+.result-text .label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; margin-bottom: 4px; }
+.result-text h2 { margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.result-text .sub { font-size: 13px; opacity: 0.9; max-width: 480px; line-height: 1.5; }
+.result-pct {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(42px, 6vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.result-pct .unit { font-size: 0.5em; opacity: 0.8; vertical-align: top; margin-left: 4px; font-weight: 700; }
+
+.result-bar { position: relative; margin-top: 18px; height: 10px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; z-index: 1; }
+.result-bar-fill { height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.95) 100%); border-radius: 999px; transition: width 0.6s cubic-bezier(.4,0,.2,1); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+.result-bar-ticks { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.result-tick { position: absolute; top: -3px; width: 2px; height: 16px; background: rgba(255,255,255,0.5); }
+.result-tick-label { position: absolute; top: 16px; transform: translateX(-50%); font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.75); white-space: nowrap; letter-spacing: 0.04em; }
+
+.result-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); font-size: 12px; opacity: 0.88; position: relative; z-index: 1; }
+.result-note { font-style: italic; }
+.result-edit-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; font-size: 11.5px; font-weight: 600; border-radius: 8px; cursor: pointer; backdrop-filter: blur(6px); }
+.result-edit-btn:hover { background: rgba(255,255,255,0.28); }
+
+.threshold-row { display: grid; grid-template-columns: 110px 1fr 70px; gap: 10px; align-items: center; margin-bottom: 10px; }
+.threshold-row label { font-weight: 600; color: var(--navy); font-size: 13px; }
+.threshold-row .range { color: var(--muted); font-size: 12px; }
+.threshold-row input { width: 70px; padding: 6px 10px; border: 1.5px solid var(--border-2); border-radius: 8px; font-family: inherit; font-size: 13px; background: #F8FAFC; text-align: right; }
+.threshold-row input:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+.empty-state { text-align: center; padding: 36px 20px; color: var(--muted); background: linear-gradient(180deg,#F8FAFC 0%,#fff 100%); border: 1px dashed var(--border-2); border-radius: 14px; }
+.empty-state .ico { font-size: 32px; margin-bottom: 8px; opacity: 0.6; }
+.report-pre { background: linear-gradient(135deg,#0F172A 0%,#1E293B 100%); color: #E2E8F0; padding: 18px; border-radius: 12px; font-family: ui-monospace,'SF Mono',Menlo,monospace; font-size: 12px; white-space: pre-wrap; overflow-x: auto; border: 1px solid #1E293B; max-height: 440px; overflow-y: auto; }
+.report-pre::-webkit-scrollbar { width: 8px; }
+.report-pre::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+.toast { position: fixed; right: 22px; bottom: 22px; z-index: 80; background: var(--navy); color: #fff; padding: 13px 18px; border-radius: 12px; border-left: 4px solid var(--gold-light); box-shadow: 0 16px 36px rgba(15,41,66,0.32); font-size: 13px; opacity: 0; transform: translateY(14px); transition: all 0.22s cubic-bezier(.34,1.56,.64,1); pointer-events: none; display: flex; align-items: center; gap: 8px; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 90; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { background: #fff; border-radius: 18px; max-width: 440px; width: 100%; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); animation: popIn 0.25s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+.modal h3 { margin: 0 0 10px; font-family: 'Plus Jakarta Sans',sans-serif; color: var(--navy); font-size: 18px; }
+.modal p { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.btn-secondary { background: #E2E8F0; color: var(--ink); }
+.btn-danger { background: var(--bad-2); color: #fff; }
+.foot-note { margin-top: 24px; text-align: center; font-size: 11.5px; color: var(--muted); padding: 14px; }
+.foot-note strong { color: var(--navy); }
+.print-banner { display: none; background: linear-gradient(90deg,#FEF3C7 0%,#FEF9C3 100%); border: 1px solid #F59E0B; color: #78350F; padding: 12px 16px; border-radius: 10px; font-size: 12.5px; margin-bottom: 14px; }
+@media print {
+  body { background: #fff; }
+  .actions,.tabs,.filter-bar,.pill-group,.seg-toggle,.toast,.modal-backdrop,.btn-ghost,.pemenuhan-toggle,.subcrit-tools { display: none !important; }
+  .print-banner { display: block; }
+  .hero { background: var(--navy); box-shadow: none; }
+  .card,.item-card { box-shadow: none; break-inside: avoid; border: 1px solid #CBD5E1; }
+  .tab-panel, .subcrit-detail, .pemenuhan-box { display: block !important; }
+  .item-card { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="print-banner">
+    <strong>Rujukan:</strong> LAM-PTKes Buku II — Panduan Penilaian Akreditasi Program Studi Diploma Tiga Keperawatan untuk Asesor, 2026 (SK No. 044/SK/K/08.2026). 8 Kriteria / 28 Sub-Kriteria / 93 Elemen Utama. Permendiktisaintek No. 39 Tahun 2025.
+  </div>
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge">&#127973; Prodi D-III Keperawatan &bull; FIKES UMMAH Bireuen</span>
+          <span class="badge gold">&#9878;&#65039; LAM-PTKes Buku II &bull; 2026</span>
+          <span class="badge">&#128221; 8 Kriteria / 28 Sub / 93 Elemen</span>
+        </div>
+        <h1>Checklist Kelengkapan Dokumen Akreditasi</h1>
+        <p>Acuan Gugus Jaminan Mutu (GJM) untuk menilai kelengkapan dokumen LED &amp; bukti pendukung menghadapi asesmen LAM-PTKes. Status Pengajuan: Terakreditasi.</p>
+      </div>
+      <div class="actions">
+        <button class="btn-teal" type="button" onclick="openSaveModal()">&#128190; Simpan Snapshot</button>
+        <button class="btn-light" type="button" onclick="openHistoryModal()">&#128218; Riwayat</button>
+        <button class="btn-light" type="button" onclick="exportZIP()">&#128230; Download ZIP</button>
+        <label class="btn-light" style="cursor:pointer; margin:0;">&#128229; Import ZIP<input type="file" accept=".zip" style="display:none;" onchange="importZIP(this)" /></label>
+        <button class="btn-light" type="button" onclick="copyReport()">&#128203; Ringkasan</button>
+        <button class="btn-light" type="button" onclick="exportJSON()">&#128203; JSON</button>
+        <button class="btn-light" type="button" onclick="window.print()">&#128424; Cetak</button>
+        <button class="btn-ghost" type="button" onclick="openResetModal()">&#128260; Reset</button>
+      </div>
+    </div>
+  </header>
+  <section class="card">
+    <h2 class="card-title"><span class="accent"></span> Metadata Pengajuan Akreditasi</h2>
+    <div class="meta-grid">
+      <div class="field"><label for="mNamaPs">Nama Program Studi</label><input id="mNamaPs" type="text" placeholder="D-III Keperawatan" /></div>
+      <div class="field"><label for="mUpps">UPPS / Fakultas</label><input id="mUpps" type="text" placeholder="FIKES UMMAH Bireuen" /></div>
+      <div class="field"><label for="mTahun">Tahun Pengajuan</label><input id="mTahun" type="text" placeholder="Contoh: 2026" /></div>
+      <div class="field"><label for="mStatus">Target Status</label>
+        <select id="mStatus">
+          <option value="Terakreditasi">Terakreditasi</option>
+          <option value="Terakreditasi Unggul">Terakreditasi Unggul</option>
+        </select>
+      </div>
+      <div class="field"><label for="mGjm">Koordinator GJM</label><input id="mGjm" type="text" placeholder="Nama Koordinator GJM" /></div>
+      <div class="field"><label for="mTanggal">Tanggal Review</label><input id="mTanggal" type="date" /></div>
+    </div>
+  </section>
+  <section class="dash-grid">
+    <div class="card">
+      <h2 class="card-title"><span class="accent"></span> Ringkasan Kesiapan Dokumen</h2>
+      <div class="stats-wrap">
+        <div class="donut-box">
+          <svg width="148" height="148" viewBox="0 0 148 148">
+            <defs>
+              <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0D9488" /><stop offset="100%" stop-color="#14B8A6" />
+              </linearGradient>
+            </defs>
+            <circle cx="74" cy="74" r="58" fill="none" stroke="#E2E8F0" stroke-width="14" />
+            <circle id="donutArc" cx="74" cy="74" r="58" fill="none" stroke="url(#donutGrad)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 74 74)" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+          </svg>
+          <div class="donut-center"><div class="donut-pct" id="donutPct">0%</div><div class="donut-sub">Lengkap</div></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi" data-kind="ok"><span class="ico">&#9989;</span><div class="num" id="kpiOk">0</div><div class="lbl">Lengkap</div></div>
+          <div class="kpi" data-kind="warn"><span class="ico">&#9888;&#65039;</span><div class="num" id="kpiWarn">0</div><div class="lbl">Perlu Revisi</div></div>
+          <div class="kpi" data-kind="bad"><span class="ico">&#10060;</span><div class="num" id="kpiBad">0</div><div class="lbl">Belum Ada</div></div>
+          <div class="kpi" data-kind="active"><span class="ico">&#128202;</span><div class="num" id="kpiActive">0/93</div><div class="lbl">Terisi</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pie-header">
+        <h2 class="card-title" style="margin:0;"><span class="accent"></span> Diagram Pie Interaktif</h2>
+        <div class="seg-toggle"><button id="modeStatusBtn" class="active" type="button" onclick="setPieMode('status')">Status</button><button id="modeKriBtn" type="button" onclick="setPieMode('kri')">Per Kriteria</button></div>
+      </div>
+      <div class="pie-body"><svg id="pieSvg" width="200" height="200" viewBox="0 0 200 200"></svg><div class="legend-list" id="pieLegend"></div></div>
+    </div>
+  </section>
+  <section id="resultCard" class="result-card cat-belum">
+    <div class="result-grid">
+      <div class="result-trophy" id="resultTrophy">&#128269;</div>
+      <div class="result-text">
+        <div class="label">Hasil Perhitungan Akhir</div>
+        <h2 id="resultCategory">Belum Memenuhi Standar</h2>
+        <div class="sub" id="resultSub">Isi status untuk 93 elemen agar kategori dapat dihitung.</div>
+      </div>
+      <div class="result-pct"><span id="resultPct">0</span><span class="unit">%</span></div>
+    </div>
+    <div class="result-bar">
+      <div class="result-bar-fill" id="resultBarFill" style="width:0%;"></div>
+      <div class="result-bar-ticks" id="resultBarTicks"></div>
+    </div>
+    <div class="result-foot">
+      <span class="result-note" id="resultNote">Ambang batas: Baik \u226550%, Baik Sekali \u226570%, Unggul \u226585%</span>
+      <button type="button" class="result-edit-btn" onclick="openThresholdModal()">&#9881;&#65039; Atur Ambang Batas</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabNav"></nav>
+  <div class="filter-bar">
+    <div class="filter-note" id="filterInfo">&#128269; Menampilkan semua elemen. Klik pie atau legenda untuk memfilter.</div>
+    <button id="clearFilterBtn" class="btn-secondary" type="button" style="display:none;" onclick="clearFilter()">Hapus Filter</button>
+  </div>
+  <div id="panels"></div>
+  <section class="card">
+    <h2 class="card-title"><span class="accent"></span> Pratinjau Ringkasan</h2>
+    <pre class="report-pre" id="reportPreview"></pre>
+  </section>
+  <div class="foot-note">
+    Instrumen resmi: <strong>LAM-PTKes 2026 — SK Pengurus Perkumpulan LAM-PTKes No. 044/SK/K/08.2026</strong>. Pertanyaan Elemen Utama, Pemenuhan, Panduan Asesor, dan Dokumen Pendukung dikutip verbatim dari Buku II.<br>
+    Data isian tersimpan di browser (localStorage), dokumen di IndexedDB. <strong>Gunakan "Simpan Snapshot" sebelum perubahan besar</strong> dan "Download ZIP Dokumen" untuk backup. Shortcut: <kbd>Ctrl+S</kbd> snapshot, <kbd>Ctrl+Shift+S</kbd> riwayat.
+  </div>
+</div>
+<div class="pie-tooltip" id="pieTooltip"></div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>&#9888;&#65039; Reset Semua Isian?</h3>
+    <p>Seluruh status elemen, catatan GJM, lokasi dokumen, PIC, metadata, <strong>dan semua dokumen terupload</strong> akan dikosongkan. Tindakan ini tidak dapat dibatalkan. Riwayat snapshot tetap aman.</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" type="button" onclick="closeResetModal()">Batal</button>
+      <button class="btn-danger" type="button" onclick="confirmReset()">Ya, Reset Semua</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>&#128190; Simpan Snapshot</h3>
+    <p>Buat titik simpan dari state saat ini. Anda bisa pulihkan ke titik ini kapan saja dari menu Riwayat.</p>
+    <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:5px;">Label Snapshot (Opsional)</label>
+    <input id="snapLabelInput" type="text" class="modal-input" placeholder="mis. Review awal GJM, Setelah revisi Kaprodi, Siap AK..." maxlength="80" />
+    <div class="modal-actions">
+      <button class="btn-secondary" type="button" onclick="closeSaveModal()">Batal</button>
+      <button class="btn-teal" type="button" onclick="confirmSaveSnapshot()">&#128190; Simpan Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="thresholdModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>&#9881;&#65039; Atur Ambang Batas Kategori</h3>
+    <p>Ambang batas dinyatakan sebagai persentase elemen berstatus <strong>Lengkap</strong> dari total elemen yang dinilai aktif (bukan N/A). Perubahan tersimpan di browser ini.</p>
+    <div class="threshold-row">
+      <label>&#129351; Unggul</label>
+      <span class="range">&ge; <span id="thRangeU">85</span>%</span>
+      <input id="thUnggul" type="number" min="1" max="100" />
+    </div>
+    <div class="threshold-row">
+      <label>&#129352; Baik Sekali</label>
+      <span class="range">&ge; <span id="thRangeBS">70</span>%</span>
+      <input id="thBaikSekali" type="number" min="1" max="100" />
+    </div>
+    <div class="threshold-row">
+      <label>&#129353; Baik</label>
+      <span class="range">&ge; <span id="thRangeB">50</span>%</span>
+      <input id="thBaik" type="number" min="1" max="100" />
+    </div>
+    <p style="font-size: 12px; color: var(--muted); font-style: italic; margin: 10px 0 18px;">
+      &#9888;&#65039; Catatan: Ambang di atas adalah interpretasi editorial. Buku II LAM-PTKes 2026 tidak menetapkan formula numerik eksplisit; Buku II menilai kualitatif. Sesuaikan jika SPMI UMMAH punya standar sendiri.
+    </p>
+    <div class="modal-actions">
+      <button class="btn-secondary" type="button" onclick="resetThreshold()">Default</button>
+      <button class="btn-secondary" type="button" onclick="closeThresholdModal()">Batal</button>
+      <button class="btn-teal" type="button" onclick="saveThreshold()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <h3>&#128218; Riwayat Simpan Snapshot</h3>
+    <p>Daftar semua snapshot, terbaru di atas. Maks. 50 snapshot tersimpan — yang tertua otomatis dihapus.</p>
+    <div class="modal-list" id="historyList"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" type="button" onclick="closeHistoryModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+<script>
+const STORAGE_KEY = 'akreditasi_d3_kep_ummah_lamptkes_2026_v2';
+const STATUSES = ['Lengkap', 'Perlu Revisi', 'Belum Ada', 'N/A'];
+const STATUS_ICONS = { 'Lengkap': '\u2713', 'Perlu Revisi': '\u26A0', 'Belum Ada': '\u2715', 'N/A': '\u2014' };
+const KRITERIA = [
+  { id: '1', title: 'VMTS', full: 'Visi, Misi, Tujuan, dan Strategi', icon: '\uD83C\uDFAF', color: '#0B1F3A' },
+  { id: '2', title: 'Kurikulum', full: 'Kurikulum', icon: '\uD83D\uDCDA', color: '#0D9488' },
+  { id: '3', title: 'Penilaian', full: 'Penilaian', icon: '\uD83D\uDCCB', color: '#D97706' },
+  { id: '4', title: 'Mahasiswa', full: 'Mahasiswa', icon: '\uD83C\uDF93', color: '#7C3AED' },
+  { id: '5', title: 'Dosen & Litabmas', full: 'Dosen, Tendik, Penelitian & PkM', icon: '\uD83D\uDC68\u200D\uD83C\uDFEB', color: '#DB2777' },
+  { id: '6', title: 'Sarpras & Keuangan', full: 'Sarana, Prasarana & Keuangan', icon: '\uD83C\uDFE5', color: '#059669' },
+  { id: '7', title: 'Penjaminan Mutu', full: 'Penjaminan Mutu', icon: '\u2705', color: '#2563EB' },
+  { id: '8', title: 'Tata Kelola', full: 'Tata Kelola & Administrasi', icon: '\uD83C\uDFDB\uFE0F', color: '#B45309' }
+];
+
+const SUBCRITS = {
+  '1.1': 'Pernyataan Visi, Misi, Tujuan, dan Strategi',
+  '2.1': 'Capaian Pembelajaran dalam Kurikulum',
+  '2.2': 'Struktur Kurikulum',
+  '2.3': 'Isi Kurikulum',
+  '2.4': 'Metode dan Pengalaman Pembelajaran',
+  '2.5': 'Keselamatan Pasien',
+  '3.1': 'Kebijakan dan Sistem Penilaian',
+  '3.2': 'Penilaian dalam Mendukung Pembelajaran',
+  '3.3': 'Penilaian untuk Mendukung Pengambilan Keputusan',
+  '3.4': 'Penjaminan mutu Penilaian',
+  '4.1': 'Kebijakan Seleksi dan Penerimaan Mahasiswa Baru (Maba)',
+  '4.2': 'Konseling dan Dukungan Mahasiswa',
+  '4.3': 'Lingkungan Kerja dan Belajar Mahasiswa',
+  '4.4': 'Keselamatan Mahasiswa',
+  '5.1': 'Kebijakan Penetapan Dosen',
+  '5.2': 'Kinerja dan Perilaku Dosen',
+  '5.3': 'Pengembangan Profesional Berkelanjutan untuk Dosen',
+  '5.4': 'Pengembangan Tenaga Kependidikan',
+  '5.5': 'Relevansi Penelitian sesuai dengan Visi dan Unggulan Program Studi',
+  '5.6': 'Relevansi Pengabdian kepada Masyarakat sesuai dengan Visi dan Unggulan Program Studi',
+  '6.1': 'Fasilitas Fisik untuk Pendidikan dan Pelatihan',
+  '6.2': 'Sumber Daya Keterampilan Klinis',
+  '6.3': 'Sumber Informasi',
+  '6.4': 'Sumber Daya Keuangan',
+  '7.1': 'Sistem Penjaminan Mutu',
+  '8.1': 'Tata Kelola',
+  '8.2': 'Keterlibatan Mahasiswa dan Dosen dalam Tata Kelola',
+  '8.3': 'Administrasi',
+};
+
+const PANDUAN = {
+  '1.1': 'PS telah merumuskan visi, misi, dan unggulan berdasarkan identifikasi kebutuhan pelayanan kesehatan di wilayah kerjanya dengan menggunakan pendekatan metodologis yang logis dan ilmiah. Pernyataan visi, misi, dan unggulan secara konsisten diterjemahkan ke dalam pembelajaran, penelitian, dan pengabdian kepada masyarakat serta tertuang dalam perencanaan strategis dan operasional dilakukan secara bersinergi. Struktur organisasi disusun dilengkapi dengan tugas dan fungsinya. Pencapaian visi, misi dan tujuan di monitor dan evaluasi oleh sistem penjaminan mutu melalui audit internal secara berkala. Visi, misi dan unggulan PS selaras dengan peraturan dan standar nasional dengan mempertimbangkan kondisi dan keunikan lokal.',
+  '2.1': 'Program studi (PS) merumuskan capaian pembelajaran lulusan berdasarkan visi, misi dan unggulan program studi dan masalah kesehatan utama. Capaian pembelajaran mata kuliah diturunkan secara konsisten dari capaian pembelajaran lulusan. Program studi memiliki prosedur dalam pengembangan kurikulum, yang terdiri dari perencanaan, pelaksanaan, dan evaluasi berdasarkan visi, misi dan unggulan program studi. Capaian pembelajaran lulusan dan profil lulusan dalam masyarakat disesuaikan dengan capaian dalam KKNI level 5 visi, misi dan unggulan program studi, filosofi pendidikan, dan analisis kebutuhan serta memperhatikan keselamatan pasien/mahasiswa/lingkungan. Capaian pembelajaran lulusan dirumuskan berdasarkan masalah kesehatan utama di wilayah UPPS dan hasil masukan dengan pemangku kepentingan internal dan eksternal.',
+  '2.2': 'Program studi menggunakan prinsip untuk penyusunan struktur kurikulum yang mendukung pencapaian visi, misi, unggulan program studi dan capaian pembelajaran lulusan, serta sumber daya yang dimiliki. Program studi memiliki kriteria untuk identifikasi disiplin ilmu terkait agar isi kurikulum menjadi relevan, penting, dan diprioritaskan. Program studi menetapkan keluasan, kedalaman, dan fokus pada cakupan konten serta konsentrasinya. Program studi menentukan urutan atau peta kompetensi yaitu hierarki, dan perkembangan kompleksitas atau tingkat kesulitan. Kriteria dan urutannya menunjukkan hubungan antar disiplin ilmu. Program studi memilih struktur kurikulum berdasarkan standar keperawatan dan pertimbangan yang objektif dan ilmiah. Program studi mengikuti regulasi nasional dan peraturan yang berlaku. Pendekatan yang digunakan dalam struktur kurikulum mendukung pencapaian visi, misi dan unggulan PS.',
+  '2.3': 'Program studi membentuk komite/unit/tim yang bertanggung jawab untuk menentukan isi kurikulum dengan melibatkan pemangku kepentingan internal dan eksternal. Isi kurikulum mengacu pada standar nasional pendidikan tinggi dan standar pendidikan tinggi keperawatan. Isi kurikulum di semua bidang harus memadai untuk memungkinkan mahasiswa mencapai capaian pembelajaran lulusan dari kurikulum dan berlanjut dengan aman ke tahap pendidikan atau praktik setelah lulus dengan mengedepankan keselamatan pasien, mahasiswa dan lingkungan. Isi kurikulum dapat bervariasi menurut program studi, negara, dan konteks. Isi kurikulum perlu mencakup setidaknya bidang utama: Ilmu biomedis dasar yang merupakan dasar untuk pemahaman dan aplikasi ilmu klinis; Ilmu dan keterampilan keperawatan dasar mencakup pengetahuan dan keterampilan profesional yang dibutuhkan mahasiswa dalam penanganan pasien secara mandiri setelah lulus; Ilmu perilaku dan sosial humaniora yang relevan dengan konteks dan budaya lokal, berdasarkan etik dan legal keperawatan dapat meningkatkan profesionalisme lulusan dengan mengedepankan keselamatan pasien dan mahasiswa. Isi lainnya dari kurikulum: Ilmu sistem kesehatan yang termasuk sistem pelayanan kesehatan; seni yang mungkin mencakup filsafat, sejarah, seni, dan spiritualitas Program Studi menggunakan referensi tingkat internasional, nasional, dan lokal serta visi misi unggulan yang mengikuti kemajuan ilmu dan teknologi untuk menentukan isi kurikulum. Isi kurikulum ditentukan dengan menggunakan kriteria: kemandirian, signifikansi, Validitas, Minat, Utilitas, Kemampuan untuk dipelajari, dan Kelayakan sehingga mencapai capaian pembelajaran lulusan. Selain itu, PS memastikan isi kurikulum mencakup ilmu dan keterampilan keperawatan dasar serta keperawatan klinis yang relevan dengan capaian pembelajaran lulusan dengan mengedepankan keselamatan pasien, mahasiswa dan lingkungan. PS menerapkan disiplin ilmu keperawatan klinis yang wajib bagi mahasiswa untuk mendapatkan pengalaman praktik klinis yang disusun sesuai dengan peta kompetensi. PS memasukkan prinsip metode ilmiah dan penelitian untuk capaian pembelajaran lulusan. PS mengatur isi dan metode pengajaran serta pembelajaran dalam penilaian kompetensi klinis mahasiswa. PS mengatur waktu yang dialokasikan untuk praktik klinis yang sesuai dengan peta kompetensi.',
+  '2.4': 'Program studi telah menetapkan prinsip-prinsip yang digunakan dalam memilih metode dan pengalaman pembelajaran berdasarkan filosofi pendidikan. Prinsip-prinsip tersebut dirumuskan melalui diskusi dengan pemangku kepentingan internal dan eksternal, termasuk pakar dalam pendidikan keperawatan. Program studi menjelaskan prinsip-prinsip pembelajaran dalam pendistribusian metode dan pengalaman pembelajaran ke dalam kurikulum. Program studi menunjukkan analisis menyeluruh sesuai konteks, sumber daya, dan kearifan lokal dalam menentukan metode dan pengalaman pembelajaran mana yang paling tepat. Program studi memiliki mekanisme untuk memutuskan metode pembelajaran jarak jauh termasuk daring diperlukan untuk menggantikan atau melengkapi pengajaran di kelas. Selain itu, program studi memastikan bahwa ketika pembelajaran jarak jauh digunakan, mereka dapat menawarkan tingkat pendidikan dan pelatihan yang memadai',
+  '3.1': 'PS menggunakan metode penilaian yang sesuai untuk setiap capaian pembelajaran yang ditentukan. Metode penilaian yang digunakan memenuhi kriteria validitas, reliabilitas, dan dampak pendidikan. PS menggunakan berbagai jenis penilaian dan waktu penilaian sumatif dan formatif pada pengetahuan, keterampilan, dan perilaku menekankan kepatuhan terhadap standar operasional prosedur [SOP], sikap dan perilaku profesional, menjaga keselamatan pasien, mahasiswa dan lingkungan untuk setiap capaian pembelajaran. PS mengantisipasi segala keterbatasan yang mungkin terjadi terkait dengan penilaian yang sesuai terhadap keterampilan klinis mahasiswa. Kebijakan dan sistem harus terpusat dan terkait dengan misi UPPS, sumber daya yang tersedia, dan konteksnya. Keputusan tentang jumlah dan jenis penilaian didasarkan pada capaian pembelajaran lulusan serta capaian pembelajaran mata kuliah. Penilaian formatif dan sumatif direncanakan sesuai dengan tahapan pencapaian hasil pembelajaran. Waktu pelaksanaan penilaian formatif dan sumatif ditentukan berdasarkan kemajuan pencapaian capaian pembelajaran. Keputusan dibuat oleh Komite Penilai dan disetujui oleh Otoritas UPPS. Kebijakan tersebut harus disampaikan kepada semua mahasiswa dan pemangku kepentingan lainnya.',
+  '3.2': 'PS memberikan umpan balik kepada mahasiswa berdasarkan hasil penilaian capaian pembelajaran mata kuliah dan capaian pembelajaran lulusan . PS mengidentifikasi mahasiswa yang membutuhkan bantuan dan dukungan tambahan berdasarkan penilaian mereka dalam masa pembelajaran. Penilaian naratif seperti portofolio atau buku catatan (logbook) dapat digunakan untuk memberikan umpan balik langsung dari Dosen kepada mahasiswa pada waktu yang tepat PS memberikan umpan balik untuk penilaian sumatif dan formatif yang menekankan kepatuhan terhadap standar operasional prosedur [SOP], sikap dan perilaku profesional, menjaga keselamatan pasien, mahasiswa dan lingkungan. Selama pembelajaran klinis, PS merancang sistem untuk menjamin bahwa semua mahasiswa diploma tiga Keperawatan mempunyai kesempatan untuk memperoleh pengalaman belajar dan umpan balik langsung dari pembimbing klinik. Setiap mahasiswa mempunyai pembimbing akademik yang melakukan evaluasi dan pemantauan kemajuan belajar mahasiswa dengan menggunakan sistem terpusat (learning management system) seperti prestasi mahasiswa pada setiap modul, indeks prestasi (IPS, IPK), portofolio, dan kemajuan hasil ujian. Data di semua tingkat pendidikan digunakan untuk mengidentifikasi mahasiswa yang membutuhkan dukungan.',
+  '3.3': 'Program studi (PS) memiliki mekanisme sistem penilaian dalam membuat keputusan terkait kemajuan dan kelulusan mahasiswa sesuai capaian pembelajaran mata kuliah dan lulusan. PS mengembangkan pedoman penilaian ujian sebagai bukti capaian mata kuliah dan capaian pembelajaran lulusan. Pedomen penilaian dimasukkan dalam kurikulum dan ditetapkan oleh tim penyusun penilaian. PS mengimplementasikan standar prosedur untuk menetapkan nilai kelulusan pada ujian formatif dan sumatif. PS menyiapkan tim pengambil keputusan mengenai kemajuan dan kelulusan mahasiswa di semua tingkat pendidikan dan seluruh capaian pembelajaran yang diharapkan. PS mengatur penyiapan soal/instrumen penilaian/instrumen evaluasi sudah melalui proses analisis soal. PS menyediakan sistem untuk menjamin validitas dan reliabilitas soal/instrumen penilaian. PS memiliki prosedur untuk mengembangkan dan mengkaji item untuk setiap program penilaian. PS menyosialisasikan mekanisme penilaian dan ujian kepada semua pemangku kepentingan terkait. PS menggunakan hasil penilaian sebagai pedoman untuk menentukan perkembangan mahasiswa dalam seluruh proses pembelajaran. PS memberikan umpan balik tentang pencapaian capaian pembelajaran (CPMK dan CPL) mahasiswa.',
+  '3.4': 'Unit Pengelola Program Studi (UPPS) menetapkan organ yang bertanggung jawab untuk merencanakan dan menerapkan sistem penjaminan mutu dalam sistem penilaian. Selain itu, mereka memiliki prosedur analisis penilaian individu untuk menjamin mutu penilaian. Organ ini menetapkan pihak sivitas akademika yang terlibat dalam pengembangan dan penerapan prosedur analisis penilaian individu, serta menggunakan hasil penilaian untuk mengevaluasi pembelajaran dan kurikulum. PS memiliki prosedur untuk mengkaji dan merevisi sistem penilaian serta penilaian individu secara berkala.',
+  '4.1': 'UPPS menetapkan kebijakan seleksi dan penerimaan mahasiswa baru (Maba) sesuai dengan persyaratan yang ditetapkan oleh lembaga akreditasi atau pemerintah. UPPS memiliki mekanisme untuk mengatasi ketidaksesuaian kebijakan dengan persyaratan pemerintah. Kebijakan seleksi dan penerimaan Maba disesuaikan dengan misi UPPS dan bebas dari intervensi pihak berkepentingan, serta melibatkan pihak yang berkepentingan, mengedepankan sifat afirmatif, inklusif dan adil dengan memberi kesempatan terbuka tanpa membedakan suku, agama, ras, dan antargolongan. UPPS menjamin bahwa mahasiswa yang diterima memenuhi syarat diterima (memiliki potensi serta prestasi mahasiswa dalam bidang akademik dan/atau nonakademik) tanpa diskriminasi (seperti usia, kebangsaan, jenis kelamin, atau agama). UPPS menetapkan Kebijakan untuk menyosialisasikan seleksi dan penerimaan Maba ke masyarakat serta melakukan prosedur untuk mengkaji dan merevisi sistem seleksi dan penerimaan secara berkala.',
+  '4.2': 'UPPS menyediakan program dukungan yang tepat untuk memenuhi kebutuhan akademik dan non- akademik mahasiswa. Program studi mengatur layanan akademik dan non-akademik yang layak dari segi sumber daya manusia, keuangan, serta sarana dan prasarana. Selain itu, program studi menyediakan akses informasi mengenai layanan akademik dan non-akademik yang tersedia bagi staf dan mahasiswa. Program studi mengatur layanan kemahasiswaan yang memenuhi kebutuhan keberagaman mahasiswa serta kearifan lokal dan nasional. Bersama perwakilan mahasiswa, program studi memiliki prosedur untuk mengevaluasi efektivitas layanan akademik dan non-akademik, mengakomodasi perubahan yang terjadi melalui berbagai metode seperti survei, pengaduan, dan kelompok perwakilan.',
+  '4.3': 'Program studi (PS) memiliki mekanisme dan prosedur lingkungan kerja dan belajar yang memenuhi standar mutu dan keselamatan mahasiswa. PS membuat rencana kerja kegiatan mahasiswa yang bebas dari kekerasan seksual, perundungan dan intoleransi. UPPS menerapkan ‘kampus sehat’ yang bebas dari kekerasan seksual, perundungan, dan intoleransi. Program studi memberikan uraian kegiatan, termasuk tanggung jawab pelayanan, pendidikan, pengawasan dan waktu belajar. Program studi menetapkan rumusan beban kerja dan jam kerja bagi mahasiswa. UPPS/PS menyosialisasikan rencana kerja penyediaan layanan, pendidikan, dan program keselamatan kepada mahasiswa.',
+  '4.4': 'UPPS mendefinisikan makna keselamatan fisik dan psikologis bagi mahasiswa. UPPS menetapkan bagaimana tanggung jawab atas keselamatan mahasiswa diambil di tingkat manajemen dan di lingkungan pendidikan.',
+  '5.1': 'UPPS dan PS merencanakan jumlah dan kualifikasi dosen yang dibutuhkan. UPPS memiliki kebijakan terkait sumberdaya manusia dan menunjukkan keselarasan antara jumlah dan kualifikasi dosen dengan rancangan, penerapan dan penjaminan mutu kurikulum. UPPS dan program studi melakukan perencanaan sumber daya manusia untuk memastikan kecukupan dosen dengan perkembangan UPPS UPPS mempunyai prosedur untuk menganalisis kebutuhan jumlah dan kualifikasi dosen berdasarkan jumlah mahasiswa, kurikulum yang dirancang, beban kegiatan penelitian, pengabdian kepada masyarakat, program pelatihan, penyelarasan disiplin ilmu serta tanggung jawab manajerial. UPPS menganalisis dan memutuskan rasio dosen dan mahasiswa yang optimal dan mengevaluasinya secara teratur. Beban kerja dosen dipantau dan ditinjau secara sistematis. Metode untuk memantau dan meninjau beban kerja diketahui oleh seluruh dosen. UPPS mempunyai perencanaan untuk dosen dan tenaga kependidikan berdasarkan analisis, melaksanakan rencana, mengevaluasi kemajuannya, dan mereviewnya secara reguler. Perencanaan sumber daya manusia memadai untuk melaksanakan kurikulum, termasuk pengembangan program pendidikan dan misi UPPS/program studi, pengembangan dosen, dan pendidikan berkelanjutan serta rencana regenerasi dosen yang ada saat ini.',
+  '5.2': 'UPPS memastikan dosen baru maupun dosen lama berada di lingkungan akademiknya menerima diseminasi informasi yang komprehensif tentang tanggung jawab dalam pembelajaran, penelitian, dan pengabdian kepada masyarakat. UPPS dan program studi memiliki rencana pelatihan dan pengembangan dosen yang disesuaikan dengan pencapaian misi dan tujuan UPPS. UPPS dan program studi juga menetapkan mekanisme penilaian kinerja dan perilaku dosen serta mensosialisasikan mekanisme evaluasi kinerja dan perilaku tersebut. UPPS memiliki kebijakan dan prosedur yang jelas terkait dengan pemeliharaan keberadaan dosen, pemberian penghargaan, penurunan pangkat, dan pemberhentian. Program studi memastikan ketersediaan dan kesesuaian roadmap penelitian serta kegiatan pengabdian kepada masyarakat dengan visi, misi, dan unggulan program studi, serta melakukan evaluasi terhadap penelitian dosen berdasarkan roadmap yang telah ditetapkan dan tindak lanjut hasil evaluasi tersebut. UPPS aktif mendorong dan memfasilitasi penelitian kolaboratif dosen dengan pihak lain baik di tingkat nasional maupun internasional, dengan sistem monitoring dan evaluasi penelitian yang memastikan tindak lanjut hasil dari proses monitoring dan evaluasi tersebut.',
+  '5.3': 'UPPS memiliki kebijakan dan rencana yang komprehensif untuk program pengembangan profesional dan peningkatan jenjang karier bagi dosen, yang disosialisasikan secara menyeluruh kepada seluruh dosen. Kebijakan tersebut mencakup berbagai program pengembangan, seperti pelatihan, workshop, dan kesempatan pendidikan lanjut, yang dirancang untuk meningkatkan kemampuan dan jenjang karier dosen. Setiap dosen memiliki program dan jenjang karier yang dikembangkan secara berkelanjutan. UPPS memiliki sistem penilaian dan penghargaan bagi dosen terkait dengan pengembangan profesional berkelanjutan. UPPS juga menyediakan juga menyediakan dukungan pengembangan profesional dosen berkelanjutan, termasuk menyediakan dana dan memberikan kesempatan untuk melanjutkan pengembangan profesional. Kebijakan dan prosedur dari dukungan ini dipahami dengan jelas oleh dosen.',
+  '5.4': 'UPPS memiliki program pengembangan dan jenjang karier untuk tendik. Program dan jenjang karier tersebut disosialisasikan kepada tendik. Program pengembangan dan jenjang karier didasarkan pada sistem remunerasi dan evaluasi kinerja. Program ini dimonitor dan dievaluasi secara berkala. Program pengembangan tendik dirancang dengan mempertimbangkan pengembangan layanan tridharma perguruan tinggi. UPPS mengakomodir dan mendukung pengembangan yang berkelanjutan bagi tendik. UPPS memonitor dan mengevaluasi program pengembangan berkelanjutan dari tendik. Institusi memiliki sistem penilaian dan penghargaan bagi tendik terkait dengan pengembangan berkelanjutan. UPPS memiliki kebijakan untuk mendukung tendik dalam pengembangan berkelanjutan. UPPS menyediakan dana dan memberikan kesempatan untuk melanjutkan pengembangan tendik. Kebijakan dan prosedur pengembangan tendik ditetapkan oleh institusi dan dipahami oleh tendik.',
+  '5.5': 'UPPS/PS memiliki kebijakan dan prosedur yang jelas serta dipahami oleh seluruh dosen terkait pelaksanaan kegiatan penelitian dan pengabdian kepada masyarakat (roadmap, laporan, contoh jurnal/publikasi, integrasi dengan pembelajaran, dokumen monev dan tindak lanjut, dll). Program studi memiliki kebijakan dan mekanisme monitoring dan evaluasi yang jelas untuk mengatur relevansi penelitian dosen dalam mendukung pencapaian visi, misi, dan unggulan program studi, serta mengatur tindak lanjut dari hasil monev penelitian dosen. UPPS juga memiliki mekanisme untuk pengajuan hibah penelitian dan pemberian dukungan untuk penelitian serta publikasi hasil penelitian oleh dosen. Selain itu, PS memiliki kebijakan untuk mengintegrasikan hasil penelitian dosen ke dalam kegiatan pembelajaran. Keseluruhan kebijakan dan prosedur telah dipahami oleh seluruh dosen dan pihak terkait.',
+  '5.6': 'UPPS/PS memiliki kebijakan dan prosedur yang jelas serta dipahami oleh seluruh dosen terkait pelaksanaan kegiatan penelitian dan pengabdian kepada masyarakat (roadmap, laporan, contoh jurnal/publikasi, integrasi dengan pembelajaran, dokumen monev dan tindak lanjut, dll). UPPS memiliki mekanisme monitor dan evaluasi yang komprehensif terhadap roadmap kegiatan pengabdian kepada masyarakat (PkM) dosen, serta mengatur tindak lanjut dari hasil monitoring dan evaluasi tersebut untuk mendukung pencapaian visi, misi, dan keunggulan program studi. Program studi aktif memberikan dukungan untuk kegiatan PkM dan publikasi hasil PkM oleh dosen dan mahasiswa, memastikan bahwa kontribusi mereka terhadap masyarakat dan ilmu pengetahuan dapat diakses secara luas. UPPS mendukung kolaborasi kegiatan PkM antara dosen dengan pihak lain baik di tingkat nasional maupun internasional, dengan kebijakan yang mempromosikan integrasi hasil kegiatan PkM dosen ke dalam kegiatan pembelajaran.',
+  '6.1': 'UPPS memiliki infrastruktur fisik (sarana dan prasarana) yang memadai untuk pembelajaran teori dan praktik yang sesuai dengan kurikulum, termasuk untuk mahasiswa berkebutuhan khusus. Sarana dan prasarana mencakup ruang kelas terbukti memadai, dalam kondisi baik dan mutakhir untuk seluruh jenis ruang kelas dan ruang pertemuan. Jumlah ruang dosen cukup, dalam kondisi baik dan terkini. Jumlah laboratorium dan peralatan memadai dan mutakhir, dalam kondisi baik, siap digunakan, dan dapat digunakan secara efektif. UPPS menyediakan sumber daya perpustakaan digital dan perpustakaan fisik yang memadai, terkini, terpelihara dengan baik, dan mudah diakses. Selain itu, UPPS menerapkan sistem keselamatan dan keamanan bagi mahasiswa di semua lokasi. UPPS juga menyiapkan anggaran yang memadai untuk pembangunan, pemeliharaan, dan peningkatan sarana dan prasarana, serta memastikan bahwa fasilitas tetap up-to-date dan fungsional. UPPS melakukan monitoring dan evaluasi untuk memastikan lingkungan belajar yang aman, nyaman, dan mendukung pencapaian lulusan mahasiswa secara efektif.',
+  '6.2': 'Program studi memiliki program pembelajaran praktikum bagi mahasiswa, baik praktikum laboratorium maupun praktik klinik keperawatan di layanan kesehatan klinik dan komunitas. Fasilitas pembelajaran praktek klinik keperawatan yang berafiliasi dengan Institusi layanan klinis dan komunitas memiliki standar, kualitas, dan aksesibilitas yang memadai untuk melayani pencapaian kompetensi mahasiswa. UPPS memiliki jumlah dan jenis laboratorium keterampilan yang memadai yang digunakan khusus untuk pembelajaran keterampilan klinis sehingga semua mahasiswa memperoleh keterampilan yang diperlukan dan dinilai dengan benar sebelum mempraktikkannya pada pasien sebenarnya. UPPS memiliki program monitoring dan evaluasi yang menunjukkan bahwa laboratorium keterampilan mendukung perolehan, pemeliharaan, dan peningkatan keterampilan klinis mahasiswa. Penggunaan pasien simulasi dalam praktik klinik keperawatan di laboratorium berdasarkan kebijakan keselamatan pasien dan peningkatan pembelajaran mandiri mahasiswa. Simulasi merupakan komponen penting dari pusat keterampilan klinis dan komunikasi serta laboratorium keterampilan klinis dan mendorong pembelajaran mandiri. Program studi melaksanakan program \'early clinical exposure\' sebagai bagian dari metode pembelajaran praktikum untuk mengorientasikan mahasiswa pada keadaan di lapangan, yaitu menghadapi pasien sebenarnya. Program studi merencanakan dan menggunakan fasilitas klinis yang dapat dimanfaatkan oleh mahasiswa untuk pengajaran praktikum keperawatan klinis. Selain itu, program \'early clinical exposure\' memungkinkan mahasiswa mengakses fasilitas klinis untuk mendukung capaian pembelajaran. Pelaksanaan program ini, diawali dengan adanya identifikasi semua lokasi pembelajaran klinis (baik rawat inap maupun rawat jalan) yang akan digunakan untuk \'early clinical exposure\' oleh UPPS. Ada perjanjian tertulis antara UPPS dan semua afiliasi klinis yang digunakan secara teratur untuk keperluan tersebut. UPPS memiliki rencana program \'early clinical exposure\' yang komprehensif untuk mahasiswa di semua lokasi pengajaran klinis yang mendukung hasil pembelajaran yang diinginkan. UPPS memiliki kebijakan dan melaksanakan program monitoring dan evaluasi untuk program \'early clinical exposure\', mahasiswa, dosen, rumah sakit, dan umpan balik staf tempat pengajaran klinis lain yang tersedia. Program studi mengatur program monitoring dan evaluasi fasilitas klinis, serta memiliki perencanaan rotasi fase klinik dengan penempatan mahasiswa berbasis komunitas dan rumah sakit. Program studi juga mengatur jumlah dan kualifikasi dosen serta pembimbing klinis dalam praktik umum dan spesialistik yang dibutuhkan. Untuk memenuhi hal tersebut, UPPS memiliki kebijakan yang membantu meningkatkan rekrutmen, retensi, dan kinerja dosen dengan memberikan misi yang jelas, umpan balik, dan dukungan pengembangan karier serta peran dan harapan dosen yang jelas. Sosialisasi peran dan tanggung jawab dosen dan pembimbing klinis dalam pembelajaran praktik keperawatan klinik mahasiswa di lingkungan praktik juga dilakukan. Program studi mempunyai program orientasi kurikulum bagi semua dosen klinis dan pembimbing klinis. UPPS keperawatan memiliki tim kurikulum yang mengawasi perencanaan, pelaksanaan, monitoring, dan evaluasi program pendidikan secara efektif.',
+  '6.3': 'UPPS memiliki kebijakan dan rencana untuk perbaikan berkelanjutan, pemutakhiran dan pembaruan system informasi dan sumber daya yang adaptif yang sesuai dengan kebutuhan sivitas akademika dan merencanakan serta menyediakannya baik dalam bentuk cetak dan elektronik atau komputer. Sistem teknologi informasi mutakhir dan dipelihara dengan baik untuk memenuhi kebutuhan dosen dan mahasiswa, seperti adanya perpustakaan digital, penyediaan akses siap pakai terhadap sumber daya perpustakaan yang terpelihara dengan baik, cukup dalam jumlah dan variasi buku teks, jurnal, dan sumber lain serta teknologi untuk mendukung misi pendidikan dan misi lainnya. Program studi mengatur mekanisme dan prosedur bagi mahasiswa dan dosen untuk mendapatkan akses terhadap informasi yang dibutuhkan. Universitas menyediakan infrastruktur komputer dan jaringan yang mudah diakses. Mahasiswa, dosen, dan staf administrasi memiliki akses terhadap sumber daya teknologi informasi yang memadai, termasuk akses Wifi, untuk mendukung capaian pembelajaran dan tujuan UPPS. Selain itu, UPPS memiliki mekanisme dan melaksanakan program monitor, evaluasi, dan umpan balik secara berkala untuk mengetahui efektivitas sumber informasi dari mahasiswa, dosen, dan staf administrasi.',
+  '6.4': 'Tersedia penjelasan tentang sumber pendanaan perguruan tinggi dalam mendukung program studi dan untuk memastikan bahwa sumber-sumber tersebut berpotensi menjadi sumber daya keuangan yang berkelanjutan. Program Studi Keperawatan juga harus memberikan informasi tentang fluktuasi sumber pendanaan dalam periode tertentu dan bagaimana strategi yang diterapkan untuk keberlanjutan program pendidikan.',
+  '7.1': 'UPPS dan PS memiliki sistem penjaminan mutu internal yang diimplementasikan secara menyeluruh meliputi siklus PDCA/PPEPP. Dengan kriteria dan metode yang meliputi monitoring, pengukuran, dan indikator kinerja terkait, UPPS memastikan operasi dan kontrol yang efektif. Selain itu, UPPS menentukan dan menyediakan sumber daya yang diperlukan, serta memberikan informasi tentang Sistem Penjaminan Mutu Internal (SPMI) kepada masyarakat. Unit/Organ Penjaminan Mutu diberi tanggung jawab dan wewenang untuk menjamin bahwa sistem manajemen mutu sesuai dengan persyaratan standar yang berlaku. Untuk menerapkan sistem manajemen mutu yang efektif, UPPS menyediakan unit/lembaga yang diperlukan dan mengidentifikasi sumber daya yang diperlukan untuk penerapan, pemeliharaan, dan peningkatan berkelanjutan dari sistem penjaminan mutu. UPPS memanfaatkan hasil dari sistem penjaminan mutu untuk mengidentifikasi, mengkaji, dan mengendalikan perubahan yang dilakukan selama atau setelah perancangan dan pengembangan program Pendidikan.',
+  '8.1': 'UPPS memiliki unit atau lembaga yang bertanggung jawab untuk mengatur kegiatan pembelajaran, penelitian, dan pengabdian kepada masyarakat. Seluruh anggotanya bertanggung jawab terhadap perencanaan, pelaksanaan, monitoring dan evaluasi, serta melaporkan seluruh kegiatan tridarma kepada pimpinan UPPS. Struktur transparan dan dapat diakses oleh semua pemangku kepentingan dan selaras dengan visi, misi dan tujuan UPPS. Tata kelola UPPS juga selaras dengan fungsi rumah sakit pendidikan sebagai sumber daya untuk pengajaran klinis, atau wahana pendidikan kesehatan lain sebagai sumber pembelajaran. Selain itu, UPPS memiliki peraturan tata kelola untuk memonitor kinerja UPPS. Mekanisme untuk mengidentifikasi dan memitigasi seluruh risiko yang mungkin terjadi selama proses pembelajaran, penelitian, dan pengabdian kepada masyarakat juga diterapkan untuk memastikan kelancaran dan keamanan seluruh kegiatan.',
+  '8.2': 'UPPS memiliki kebijakan yang mendukung pelibatan mahasiswa dan dosen dalam pengambilan keputusan serta fungsi UPPS. Kebijakan ini dirancang untuk memastikan partisipasi aktif dari semua pihak terkait dalam proses pengambilan keputusan yang memengaruhi kegiatan akademik dan operasional UPPS. Melalui berbagai forum, komite, dan mekanisme konsultasi, mahasiswa dan dosen dapat memberikan masukan dan berkontribusi pada pengembangan kebijakan, perencanaan strategis, serta penilaian program. Ini tidak hanya memperkuat transparansi dan akuntabilitas dalam tata kelola UPPS, tetapi juga mempromosikan rasa memiliki dan keterlibatan yang lebih dalam di kalangan sivitas akademika, meningkatkan kualitas keputusan yang diambil, dan memastikan bahwa kebijakan UPPS mencerminkan kebutuhan dan aspirasi semua pemangku kepentingan.',
+  '8.3': 'UPPS memiliki kebijakan yang menetapkan struktur administrasi untuk memastikan efektivitas fungsi-fungsi UPPS, termasuk pembelajaran, penelitian, dan pengabdian kepada masyarakat. Struktur administrasi dirancang oleh lembaga berdasarkan kebutuhan dan fungsinya dalam mendukung UPPS. Struktur ini mencakup pembagian tanggung jawab dan wewenang yang jelas untuk menjalankan fungsi-fungsi tersebut secara lancar disertai penyediaan staf administrasi yang sesuai untuk merencanakan dan mengembangkan program. Selain itu, UPPS menerapkan mekanisme pengambilan keputusan yang efisien dan tepat waktu, dengan prosedur pelaporan administrasi yang sistematis didukung dengan penyediaan staf administrasi yang sesuai untuk merencanakan dan mengembangkan program. UPPS mengadakan pertemuan secara berkala untuk merencanakan, melaksanakan, mengevaluasi, dan mengambil tindakan apa pun mengenai kegiatan dan operasional UPPS agar lembaga mampu berfungsi dengan baik.',
+};
+
+const DOKUMEN = {
+  '1.1': ['Laporan kegiatan atau notulen rapat perumusan visi, misi, tujuan, sasaran, dan unggulan program studi.', 'Dokumen standar pendidikan institusi', 'Dokumen rencana strategi (renstra) dan rencana operasional (renop)'],
+  '2.5': ['Notulen rapat komite kurikulum untuk merumuskan capaian pembelajaran lulusan setiap mata kuliah (termasuk pengetahuan, keterampilan, dan perilaku) berdasarkan visi, misi, dan unggulan program studi. Hasilnya dapat diukur dengan menggunakan penilaian yang sesuai.', 'Notulen rapat pelibatan pemangku kepentingan internal dan eksternal.', 'Buku kurikulum (kurikulum: prinsip, isi, urutan), peta kompetensi, Rencana Pembelajaran Semester (RPS), hasil pembelajaran, metode pendidikan, penilaian.', 'Daftar departemen klinis untuk penempatan mahasiswa', 'Daftar wahana praktek yang digunakan dan memenuhi persyaratan praktek klinik profesional mahasiswa diploma tiga keperawatan.', 'Notulen rapat komite kurikulum tentang metode pendidikan, telaah kurikulum, evaluasi dan peninjauan kurikulum.', 'Risalah rapat dan laporan keterlibatan pemangku kepentingan eksternal dalam sistem manajemen mutu dan strategi keselamatan pasien', 'Pedoman pelaksanaan RCA (Root Cause Analysis)', 'Kebijakan dan prosedur mitigasi kasus risiko kecelakaan'],
+  '3.4': ['Prosedur operasional standar penilaian', 'Buku catatan mahasiswa (logbook), dokumen revisi strategi pengajaran: penilaian mahasiswa (evaluasi dan pemantauan kemajuan mahasiswa) dan umpan balik Dosen (strategi mengajar Dosen)', 'Mekanisme remedial dan konseling', 'Cetak biru (blueprint) penilaian', 'Prosedur mekanisme banding', 'Dokumen sistem Penjaminan Mutu: perencanaan dan pelaksanaan', 'Kebijakan dan prosedur penilaian sesuai tempat pembelajaran', 'Dokumen hasil UKOM program diploma'],
+  '4.2': ['Peraturan tentang kebijakan seleksi dan penerimaan: penyelarasan dengan misi dan akreditasi/persyaratan, publisitas, peninjauan, dan revisi.', 'Kebijakan, peraturan, dan prosedur dukungan mahasiswa.', 'Kebijakan, peraturan, dan prosedur konseling mahasiswa.', 'Pendukung sumber daya manusia, fasilitas dan keuangan untuk sistem pendukung mahasiswa.', 'Monitoring dan evaluasi penerapan sistem pendukung kemahasiswaan.', 'Dokumen hasil survey kepuasaan mahasiswa terhadap proses pendidikan', 'Dokumen hasil survey kepuasaan mahasiswa terhadap layanan manajemen'],
+  '4.4': ['Dokumen pendukung dapat mencakup, namun tidak terbatas pada, hal-hal berikut:', 'Peraturan tentang kebijakan seleksi dan penerimaan: penyelarasan dengan misi dan akreditasi/persyaratan, publisitas, peninjauan, dan revisi.', 'Kebijakan, peraturan, dan prosedur konseling mahasiswa.', 'Pendukung sumber daya manusia, fasilitas dan keuangan untuk sistem layanan mahasiswa.', 'Monitoring dan evaluasi penerapan sistem layanan kemahasiswaan.', 'Dokumen hasil survey kepuasaan mahasiswa terhadap layanan mahasiswa.', 'Dokumen hasil survey kepuasaan mahasiswa terhadap layanan manajemen.', 'Kebijakan, peraturan mengenai ‘kampus sehat’ termasuk bebas dari kekerasan seksual, perundungan, dan intoleransi.', 'Pemantauan dan evaluasi penerapan sistem pendukung mahasiswa dan keselamatan lingkungan kerja.', 'Pedoman RCA (Root Cause Analysis).'],
+  '5.6': ['Rencana pengembangan sumber daya manusia (SDM) sesuai dengan kebutuhan masing-masing disiplin ilmu dan perkembangan ilmu pengetahuan.', 'Kebijakan dan prosedur pengembangan SDM (dosen dan tendik).', 'Notulen/risalah rapat dan daftar kehadiran terkait kegiatan pengembangan SDM.', 'Pemetaan disiplin kurikulum (kesesuaian bidang ilmu dengan mata kuliah yang diampu dan beban kerja).', 'Formulir monitoring dan evaluasi kinerja dosen, contoh formulir yang sudah diisi dari beberapa dosen, hasil penilaian kinerja setiap semester.', 'Laporan program pelatihan orientasi.', 'Laporan program pelatihan untuk dosen baru dan lama.', 'Roadmap penelitian, dan Pengabdian kepada Masyarakat dosen.', 'Laporan penelitian dosen dan PkM dosen serta publikasinya.', 'Kebijakan penelitian dan PkM serta integrasinya.', 'Sertifikat Pendidik/Dosen, Sertifikat Kompetensi, dan Ijazah', 'HaKI atau surat pengakuan/penghargaan dari lembaga nasional/internasional'],
+  '6.4': ['Daftar sarana prasarana', 'Daftar sistem pendukung pembelajaran lainnya. Sistem Manajemen Pembelajaran, kecepatan internet', 'Daftar Rumah Sakit Pendidikan dan wahana praktek klinik.', 'Daftar fasilitas di Rumah Sakit Pendidikan dan Pengajaran Klinik (ruang diskusi, ruang shift malam, perpustakaan, dll.)', 'Daftar manekin yang tersedia untuk pelatihan keterampilan klinis mahasiswa.', 'Kebijakan mengenai Keselamatan dan Kesehatan Kerja civitas akademika.', 'Daftar pasien standar dan laporan pelatihannya.', 'Daftar pelatihan dan laporannya dari Dosen klinis dan pembimbing', 'Daftar database jurnal yang tersedia', 'Formulir evaluasi dan umpan balik dari mahasiswa dan staf akademik serta administrasi untuk sumber informasi yang tersedia', 'Fasilitas untuk mengakses sumber informasi dan sumber belajar.', 'Data hasil survei kepuasan atas pelayanan yang diberikan manajemen kepada seluruh pemangku kepentingan (mahasiswa, dosen, pegawai, rekanan, dan pemberi kerja alumni).', 'Data hasil survei kepuasan terhadap kecukupan, kualitas dan akses terhadap fasilitas dan peralatan fisik serta sumber informasi pendidikan dan pelatihan klinis.', 'Dokumen audit: keuangan dan sarana prasarana.'],
+  '7.1': ['Sistem penjaminan mutu: struktur dan tupoksi.', 'Dokumen mutu: kebijakan, standar, manual, formulir, dan dokumen pendukung lainnya.', 'Laporan audit mutu internal.', 'Laporan rapat tinjauan manajemen.', 'Sumber daya yang dialokasikan untuk penjaminan mutu.', 'Dokumen tindak lanjut atas umpan balik penjaminan mutu untuk peningkatan mutu berkelanjutan.'],
+  '8.3': ['Bagan organisasi pengelolaan dan administrasi beserta tupoksi.', 'Prosedur operasional standar pengalokasian anggaran.', 'Laporkan tinjauan kinerja UPPS.', 'Dokumen identifikasi dan mitigasi risiko.', 'Laporan tentang mahasiswa dan dosen dalam pengambilan keputusan dan fungsi risalah rapat pembahasan.', 'Standar Prosedur Operasional (SPO) untuk proses pengambilan keputusan.', 'Standar Prosedur Operasional (SPO) pelaporan pembelajaran, penelitian, dan pengabdian kepada masyarakat.', 'Dokumen indikator kinerja utama dan kinerja tambahan BAB III. PROSES PENILAIAN PROGRAM STUDI DIPLOMA TIGA KEPERAWATAN OLEH ASESOR UNTUK STATUS TERAKREDITASI Persyaratan dan Prosedur Akreditasi Program Studi Kesehatan LAM-PTKes dilakukan mulai dari tahapan pendaftaran sampai dengan penerbitan sertifikat hasil akreditasi. Prosedur ini akan dijelaskan secara mendetail pada Buku IV tentang Persyaratan dan Prosedur Akreditasi Program Studi Kesehatan yang dapat diunduh pada link berikut: (https://lamptkes.org/secure/document/unduhan/Dokumen-Buku-IV- Status-Terakreditasi.pdf)'],
+};
+
+const ITEMS = [
+  { id: '1.1.1', sub: '1.1', kri: '1', q: 'Bagaimana rumusan visi, misi, dan unggulan Program Studi (PS) diploma tiga Keperawatan ditetapkan?', p: ['PS diploma tiga Keperawatan merumuskan visi, misi, tujuan, sasaran, dan unggulan.'] },
+  { id: '1.1.2', sub: '1.1', kri: '1', q: 'Bagaimana mekanisme penyusunan visi, misi, dan unggulan program studi diploma tiga Keperawatan dan diturunkan ke dalam rencana strategis dan operasional di PS?', p: ['PS menerjemahkan visi, misi, dan unggulan ke dalam rencana strategis, dan operasional di PS diploma tiga Keperawatan serta diimplementasikan.'] },
+  { id: '1.1.3', sub: '1.1', kri: '1', q: 'Bagaimana visi, misi, dan unggulan diterjemahkan kedalam perencanaan, implementasi, monitoring, evaluasi dan tindaklanjutnya untuk perbaikan UPPS dan PS diploma tiga Keperawatan?', p: ['Visi, misi, dan unggulan digunakan untuk perencanaan penjaminan mutu dan manajemen di UPPS dan PS.', 'Monitoring dan evaluasi dilakukan untuk menilai pencapaian visi, misi, dan unggulan serta ditindaklanjuti.', 'Visi, misi, dan unggulan dievaluasi dan diperbarui sesuai kemajuan teknologi dan kebutuhan masyarakat.'] },
+  { id: '1.1.4', sub: '1.1', kri: '1', q: 'Bagaimana kesesuaian visi, misi, dan unggulan dengan standar dan peraturan nasional tentang pendidikan tinggi bidang kesehatan?', p: ['PS menerjemahkan peraturan dan standar nasional yang relevan ke dalam peraturan dan standar mutu dalam pencapaian visi,misi, dan unggulan.', 'PS mempertimbangkan kondisi dan kearifan lokal dalam menerapkan peraturan dan Standar Nasional Pendidikan Tinggi (SN- Dikti).'] },
+  { id: '2.1.1', sub: '2.1', kri: '2', q: 'Bagaimana cara merancang dan mengembangkan capaian pembelajaran lulusan dan capaian pembelajaran mata kuliah pada program diploma tiga Keperawatan?', p: ['PS memiliki kebijakan dan mekanisme dalam penyusunan dan pengembangan kurikulum.', 'PS menetapkan capaian pembelajaran lulusan yang mengacu pada visi, misi dan unggulan untuk memenuhi kebutuhan kesehatan utama di masyarakat dan kemajuan teknologi.', 'PS merumuskan capaian pembelajaran mengacu pada peraturan yang berlaku (KKNI level 5, standar keperawatan, pedoman profesional yang harus memperhatikan keselamatan pasien/mahasiswa/lingkungan dan tertuang dalam kurikulum.', 'PS menetapkan capaian pembelajaran mata kuliah yang diturunkan secara konsisten dari capaian pembelajaran lulusan.', 'PS memiliki mekanisme pengembangan, peninjauan dan pemutakhiran kurikulum yang berkelanjutan.'] },
+  { id: '2.1.2', sub: '2.1', kri: '2', q: 'Bagaimana keterkaitan capaian pembelajaran lulusan dengan karier lulusan di masyarakat?', p: ['PS menjabarkan capaian pembelajaran lulusan berdasarkan profil lulusan yang telah ditetapkan.', 'PS merumuskan capaian pembelajaran lulusan sejalan dengan karier lulusan di masyarakat dan mengikuti kemajuan ilmu dan teknologi.'] },
+  { id: '2.2.1', sub: '2.2', kri: '2', q: 'Bagaimana penerapan prinsip pengembangan struktur kurikulum program studi diploma tiga Keperawatan?', p: ['PS mengidentifikasi prinsip yang digunakan untuk mendukung pencapaian visi, misi PS selaras dengan capaian pembelajaran lulusan yang diharapkan, sumber daya, dan konteks PS.', 'PS menggunakan prinsip-prinsip pengembangan kurikulum dalam mendesain kurikulum.'] },
+  { id: '2.2.2', sub: '2.2', kri: '2', q: 'Bagaimana keterkaitan berbagai disiplin ilmu yang tercakup dalam kurikulum diploma tiga Keperawatan?', p: ['PS menetapkan struktur kurikulum dengan mengaitkan disiplin ilmu lain yang menunjang disiplin ilmu keperawatan untuk mencapai capaian pembelajaran diploma tiga Keperawatan.', 'PS memiliki kriteria untuk identifikasi disiplin ilmu terkait agar isi kurikulum menjadi relevan, penting, dan diprioritaskan.', 'PS menentukan urutan atau peta kompetensi yaitu hierarki, dan perkembangan kompleksitas atau tingkat kesulitan.'] },
+  { id: '2.2.3', sub: '2.2', kri: '2', q: 'Bagaimana struktur kurikulum dipilih?', p: ['PS memilih struktur kurikulum berdasarkan standar diploma tiga Keperawatan dengan pertimbangan yang objektif dan ilmiah.', 'PS mengikuti regulasi nasional dan peraturan yang berlaku.'] },
+  { id: '2.2.4', sub: '2.2', kri: '2', q: 'Bagaimana struktur kurikulum mendukung visi, misi dan unggulan program studi diploma tiga Keperawatan?', p: ['Pendekatan yang digunakan dalam struktur kurikulum mendukung pencapaian visi, misi dan unggulan PS.'] },
+  { id: '2.3.1', sub: '2.3', kri: '2', q: 'Bagaimana PS bertanggung jawab untuk menentukan isi kurikulum?', p: ['PS membentuk komite/unit/tim yang bertanggung jawab untuk menentukan isi kurikulum.', 'PS melibatkan kelompok keilmuwan PS dalam merumuskan isi kurikulum.', 'PS melibatkan pemangku kepentingan internal dan eksternal dalam merumuskan isi kurikulum.'] },
+  { id: '2.3.2', sub: '2.3', kri: '2', q: 'Bagaimana isi kurikulum ditentukan?', p: ['PS menetapkan dan melaksanakan isi kurikulum mengacu pada standar nasional pendidikan tinggi dan standar pendidikan tinggi keperawatan.', 'PS menggunakan referensi di tingkat nasional, dan lokal serta visi, misi, unggulan yang mengikuti kemajuan ilmu dan teknologi untuk menentukan isi kurikulum.'] },
+  { id: '2.3.3', sub: '2.3', kri: '2', q: 'Elemen-elemen apa saja dari ilmu biomedis dasar yang dimasukkan dalam kurikulum?', p: ['PS mengidentifikasi ilmu biomedis dasar yang relevan dengan capaian pembelajaran lulusan, menentukan alokasi waktu dan nilai kredit.', 'PS menetapkan kedalaman dan keluasan elemen-elemen ilmu biomedis dasar sesuai capaian lulusan yang ditetapkan'] },
+  { id: '2.3.4', sub: '2.3', kri: '2', q: 'Elemen-elemen ilmu dan keterampilan keperawatan dasar serta keperawatan klinis apa saja yang tercakup dalam kurikulum?', p: ['PS memastikan isi kurikulum mencakup ilmu dan keterampilan keperawatan dasar serta keperawatan klinis yang relevan dengan capaian pembelajaran lulusan dengan mengedepankan keselamatan pasien, mahasiswa dan lingkungan.', 'PS menggunakan referensi tingkat internasional, nasional, dan lokal untuk menentukan ilmu dan keterampilan keperawatan dasar dan keperawatan klinis untuk menambah wawasan dalam pengembangan ilmu dan keterampilan keperawatan dasar dan keperawatan klinis.', 'PS menetapkan disiplin ilmu keperawatan klinis yang wajib bagi mahasiswa untuk mendapatkan pengalaman praktik klinis yang disusun sesuai dengan peta kompetensi.', 'PS menggunakan metode untuk mengajarkan mahasiswa menerapkan hasil penilaian klinis.', 'PS mengatur isi dan metode pengajaran serta pembelajaran dalam penilaian kompetensi klinis mahasiswa.', 'PS mengatur waktu yang dialokasikan untuk praktik klinis yang sesuai dengan peta kompetensi.'] },
+  { id: '2.3.5', sub: '2.3', kri: '2', q: 'Elemen-elemen apa saja dari Ilmu perilaku, etik dan legal keperawatan serta sosial humaniora yang relevan dengan konteks dan budaya lokal yang dimasukkan dalam kurikulum ?', p: ['PS menetapkan elemen bahan kajian ilmu perilaku, etik dan legal keperawatan serta sosial humaniora yang relevan dengan konteks dan budaya lokal dalam kurikulum untuk capaian pembelajaran lulusan.', 'PS mengatur waktu yang dialokasikan untuk ilmu perilaku, etik dan legal keperawatan serta sosial humaniora yang relevan dengan konteks dan budaya lokal yang sesuai dengan peta kompetensi.'] },
+  { id: '2.3.6', sub: '2.3', kri: '2', q: 'Bagaimana prinsip metode ilmiah dan penelitian kesehatan keperawatan dibahas dalam kurikulum?', p: ['PS memiliki kriteria dalam menetapkan sumberdaya yang menunjang pelaksanaan prinsip-prinsip metode ilmiah dan penelitian kesehatan.', 'PS memasukkan prinsip metode ilmiah dan penelitian kesehatan untuk mendukung capaian pembelajaran lulusan.'] },
+  { id: '2.3.7', sub: '2.3', kri: '2', q: 'Bagaimana elemen-elemen dari Ilmu sistem kesehatan termasuk sistem pelayanan kesehatan yang dimasukkan ke dalam kurikulum?', p: ['PS mengidentifikasi elemen-elemen dari Ilmu sistem kesehatan termasuk sistem pelayanan kesehatan yang dimasukkan ke dalam kurikulum untuk capaian pembelajaran lulusan.', 'PS mengatur waktu yang dialokasikan untuk elemen-elemen ilmu sistem kesehatan yang sesuai dengan peta kompetensi.'] },
+  { id: '2.3.8', sub: '2.3', kri: '2', q: 'Bagaimana elemen dari ilmu seni mencakup filsafat, sejarah, seni, dan spiritualitas yang dimasukkan ke dalam kurikulum?', p: ['PS mengidentifikasi elemen-elemen ilmu seni mencakup filsafat, sejarah, seni, dan spiritualitas dimasukkan kedalam kurikulum untuk capaian pembelajaran lulusan.', 'PS mengatur waktu yang dialokasikan untuk elemen-elemen ilmu seni yang sesuai dengan peta kompetensi.'] },
+  { id: '2.4.1', sub: '2.4', kri: '2', q: 'Bagaimana mekanisme dan prinsip apa yang mendasari pemilihan metode dan pengalaman pembelajaran yang digunakan dalam kurikulum?', p: ['PS memiliki mekanisme dalam memilih metode dan pengalaman pembelajaran untuk pencapaian kompetensi lulusan dengan menggunakan prinsip-prinsip pembelajaran.', 'PS melibatkan pemangku kepentingan internal dan eksternal, termasuk pakar dalam pendidikan keperawatan dalam pemilihan metode dan pengalaman belajar untuk pencapaian kompetensi lulusan.'] },
+  { id: '2.4.2', sub: '2.4', kri: '2', q: 'Bagaimana pendistribusian metode dan pengalaman pembelajaran di seluruh kurikulum?', p: ['PS menggunakan prinsip-prinsip pembelajaran dalam pendistribusian metode dan pengalaman pembelajaran ke dalam kurikulum.'] },
+  { id: '2.4.3', sub: '2.4', kri: '2', q: 'Bagaimana program studi diploma tiga Keperawatan menyediakan pengalaman klinis yang diperlukan mahasiswa untuk mencapai tujuan pembelajaran?', p: ['PS menyediakan pengalaman klinis yang diperlukan oleh mahasiswa untuk mencapai tujuan pembelajaran.'] },
+  { id: '2.4.4', sub: '2.4', kri: '2', q: 'Bagaimana penerapan metode dan pengalaman pembelajaran yang diberikan kepada mahasiswa sesuai dengan konteks, sumber daya, dan kearifan lokal?', p: ['PS menggunakan metode dan pengalaman pembelajaran yang diberikan kepada mahasiswa sesuai dengan konteks, sumber daya, dan kearifan lokal.'] },
+  { id: '2.4.5', sub: '2.4', kri: '2', q: 'Bagaimana PS memastikan bahwa perlu untuk menambah atau mengganti pengajaran di kelas dengan metode pembelajaran jarak jauh termasuk daring?', p: ['PS memiliki mekanisme dalam memutuskan metode pembelajaran jarak jauh termasuk daring diperlukan untuk menggantikan atau melengkapi pengajaran di kelas.', 'PS memastikan bahwa ketika menggunakan pembelajaran jarak jauh termasuk daring untuk pengajaran di kelas, program studi dapat menawarkan tingkat pendidikan dan pelatihan yang memadai.'] },
+  { id: '2.5.1', sub: '2.5', kri: '2', q: 'Bagaimana UPPS mendefinisikan dan mengkomunikasikan kesalahan mahasiswa dan keselamatan pasien kepada pemangku kepentingan?', p: ['UPPS memiliki dan menerapkan kebijakan patient safety selama pelaksanaan proses tridharma.', 'UPPS mendefinisikan dan mengkomunikasikan tentang kesalahan mahasiswa dan keselamatan pasien kepada pemangku kepentingan', 'UPPS mempersiapkan mahasiswa perawat untuk mengambil tindakan dalam rangka mematuhi Standar Pelayanan dan Prosedur Operasi Standar untuk menerapkan strategi keselamatan pasien sesuai kebijakan yang berlaku.', 'UPPS menangani kerugian atau cedera yang dialami pasien yang menerima pelayanan dari mahasiswa dengan berkoordinasi pihak terkait'] },
+  { id: '2.5.2', sub: '2.5', kri: '2', q: 'Bagaimana UPPS menetapkan kelompok atau individu yang bertanggung jawab untuk memantau kesalahan mahasiswa dan keselamatan pasien di tingkat manajemen program di dalam diploma tiga Keperawatan dan layanan kesehatan?', p: ['UPPS memiliki prosedur penetapan kelompok atau individu yang bertanggung jawab untuk memantau kesalahan mahasiswa dan keselamatan pasien di tingkat manajemen program di dalam pendidikan keperawatan dan layanan kesehatan', 'UPPS memiliki panduan etika dan perilaku yang harus dipatuhi oleh mahasiswa untuk mempersiapkan mahasiswa dan lulusan diploma tiga Keperawatan melakukan praktik yang aman dan beretika.', 'UPPS memiliki pedoman dan kode etik perilaku (code of conduct) yang disesuaikan dengan standar institusi pelayanan kesehatan.', 'UPPS memiliki pedoman bahwa pengawas di lembaga pendidikan berkolaborasi dengan pengawas klinis/perseptor untuk memantau kepatuhan mahasiswa terhadap kode etik.'] },
+  { id: '2.5.3', sub: '2.5', kri: '2', q: 'Bagaimana risiko keselamatan pasien ditinjau, diidentifikasi, dicatat, dan dilaporkan secara berkala?', p: ['UPPS menyediakan sistem evaluasi untuk menilai dan memantau penerapan keselamatan pasien.', 'UPPS bekerjasama dengan wahana praktik dalam menangani praktik klins terkait evaluasi dan pemantauan penerapan keselamatan pasien.', 'UPPS menindaklanjuti hasil pemantauan dan evaluasi keselamatan pasien.', 'UPPS menyosialisasikan hasil pemantauan dan evaluasi keselamatan pasien secara terbuka kepada pemangku kepentingan.'] },
+  { id: '2.5.4', sub: '2.5', kri: '2', q: 'Bagaimana risiko ditangani dan dimitigasi dalam pelaksanaan pembelajaran?', p: ['UPPS memiliki kebijakan dalam menangani risiko dan mitigasinya.', 'UPPS melakukan analisis akar penyebab RCA (Root Cause Analysis) untuk mengidentifikasi penyebab utama.', 'UPPS menyediakan metode penerimaan pengaduan tentang adanya risiko yang terjadi.', 'UPPS menindaklanjuti pengaduan yang diterima.', 'UPPS melaksanakan pelatihan atau pendidikan untuk manajemen risiko bagi dosen, tenaga kependidikan dan mahasiswa. r dan keselamatan pasien dibahas dan an keperawatan. ngan pendidikan keperawatan. sal dari kesalahan mahasiswa.'] },
+  { id: '3.1.1', sub: '3.1', kri: '3', q: 'Bagaimana penilaian capaian pembelajaran lulusan yang digunakan oleh PS diploma tiga Keperawatan?', p: ['UPPS/PS memiliki kebijakan tentang penilaian yang diimplementasikan, dilakukan pemantauan dan evaluasi, serta ditindaklanjuti', 'PS menerapkan metode penilaian sesuai kedalaman materi untuk setiap capaian pembelajaran mata kuliah (CPMK) sehingga tercapai capaian pembelajaran lulusan (CPL) diploma tiga Keperawatan yang ditetapkan.', 'PS mengatur metode penilaian yang digunakan dengan menjamin validitas, dan reliabilitasnya, dan dampaknya terhadap objektivitas capaian pembelajaran lulusan diploma tiga Keperawatan.'] },
+  { id: '3.1.2', sub: '3.1', kri: '3', q: 'Bagaimana keputusan dibuat mengenai transparansi penilaian dan waktunya?', p: ['PS melakukan penilaian pencapaian CPMK dan CPL secara transparan dengan waktu penilaian yang sesuai untuk memastikan ketercapaian CPMK dan CPL.', 'PS menetapkan penilaian yang termasuk formatif atau sumatif menekankan kepatuhan terhadap standar operasional prosedur [SOP], sikap dan perilaku profesional, menjaga keselamatan pasien, mahasiswa dan lingkungan.', 'PS memastikan bahwa seluruh civitas akademika mendapat informasi tentang kebijakan dan sistem penilaian.'] },
+  { id: '3.2.1', sub: '3.2', kri: '3', q: 'Bagaimana penilaian yang dilakukan kepada mahasiswa PS diploma tiga Keperawatan dalam mencapai capaian pembelajaran?', p: ['PS memberikan umpan balik kepada mahasiswa berdasarkan hasil penilaian capaian pembelajaran mata kuliah (CPMK) dan capaian pembelajaran lulusan (CPL) diploma tiga Keperawatan .', 'PS menggunakan penilaian naratif seperti portofolio atau buku catatan (logbook), laporan pencatatan tentang standar operasional prosedur [SOP] keselamatan pasien, mahasiswa dan lingkungan untuk memberikan umpan balik langsung dari Dosen kepada mahasiswa pada waktu yang tepat.'] },
+  { id: '3.2.2', sub: '3.2', kri: '3', q: 'Bagaimana cara mengidentifikasi mahasiswa dari hasil penilaian yang membutuhkan bantuan tambahan?', p: ['PS mengidentifikasi mahasiswa yang membutuhkan bantuan dan dukungan tambahan berdasarkan penilaian mereka dalam masa pembelajaran.'] },
+  { id: '3.2.3', sub: '3.2', kri: '3', q: 'Bagaimana mahasiswa mendapatkan supervisi dan pengarahan oleh pembimbing klinik dalam mencapai capaian pembelajaran klinik?', p: ['PS merancang sistem untuk menjamin bahwa semua mahasiswa diploma tiga Keperawatan mempunyai kesempatan untuk memperoleh pengalaman belajar dan umpan balik langsung dari pembimbing klinik.', 'PS memiliki sistem pembimbingan akademik untuk memantau kemajuan belajar mahasiswa dengan menggunakan sistem terpusat (learning management system).'] },
+  { id: '3.3.1', sub: '3.3', kri: '3', q: 'Bagaimana blueprint (cetak biru) dikembangkan untuk ujian?', p: ['PS mengembangkan cetak biru (blueprint) ujian untuk penilaian ujian sebagai bukti capaian mata kuliah (CMK) dan capaian pembelajaran lulusan (CPL).', 'PS menyiapkan tim untuk mengembangkan cetak biru ujian.'] },
+  { id: '3.3.2', sub: '3.3', kri: '3', q: 'Bagaimana standar (nilai kelulusan) ditetapkan pada ujian sumatif?', p: ['PS mengimplementasikan standar prosedur untuk menetapkan nilai kelulusan pada ujian sumatif.', 'PS menyediakan sistem dalam membuat keputusan terkait kemajuan dan kelulusan mahasiswa sesuai capaian pembelajaran.', 'PS menyiapkan tim pengambil keputusan mengenai kemajuan dan kelulusan mahasiswa di semua tingkat pendidikan dan seluruh capaian pembelajaran yang diharapkan.'] },
+  { id: '3.3.3', sub: '3.3', kri: '3', q: 'Bagaimana mekanisme banding mengenai hasil penilaian yang tersedia bagi mahasiswa?', p: ['PS memiliki kebijakan/sistem terkait mekanisme banding atas hasil penilaian dan menyosialisasikan kepada mahasiswa.'] },
+  { id: '3.3.4', sub: '3.3', kri: '3', q: 'Bagaimana cara memberikan informasi kepada mahasiswa dan pemangku kepentingan lainnya, mengenai isi, metode, dan kualitas penilaian?', p: ['PS mengatur bahwa penyiapan soal/instrumen penilaian/instrumen evaluasi sudah melalui proses analisis soal.', 'PS menyosialisasikan mekanisme penilaian dan ujian kepada semua pemangku kepentingan terkait.'] },
+  { id: '3.3.5', sub: '3.3', kri: '3', q: 'Bagaimana penilaian digunakan sebagai pedoman untuk menentukan perkembangan pembelajaran mahasiswa?', p: ['PS menggunakan hasil penilaian sebagai pedoman untuk menentukan perkembangan mahasiswa dalam seluruh proses pembelajaran.', 'PS memberikan umpan balik tentang pencapaian capaian pembelajaran (CPMK dan CPL) mahasiswa.'] },
+  { id: '3.4.1', sub: '3.4', kri: '3', q: 'Bagaimana UPPS menetapkan organ yang bertanggung jawab merencanakan dan menerapkan sistem penjaminan mutu untuk penilaian?', p: ['UPPS menetapkan organ yang bertanggung jawab dalam merencanakan dan menerapkan sistem penjaminan mutu untuk sistem penilaian.'] },
+  { id: '3.4.2', sub: '3.4', kri: '3', q: 'Bagaimana penilaian individu dianalisis untuk memastikan kualitasnya (mahasiswa, dosen, pengelola kurikulum, dan tenaga kependidikan)?', p: ['Organ yang ditunjuk UPPS memiliki prosedur analisis penilaian individu (mahasiswa, dosen, pengelola kurikulum, dan staf) untuk menjamin mutu penilaian tersebut', 'Organ yang ditunjuk UPPS menetapkan pihak yang terlibat dalam pengembangan dan penerapan prosedur analisis penilaian individu (sivitas akademika).'] },
+  { id: '3.4.3', sub: '3.4', kri: '3', q: 'Bagaimana data dari penilaian tersebut, digunakan untuk mengevaluasi pembelajaran dan implementasi kurikulum yang digunakan?', p: ['UPPS menggunakan hasil penilaian untuk mengevaluasi pembelajaran dan kurikulum yang digunakan.'] },
+  { id: '3.4.4', sub: '3.4', kri: '3', q: 'Bagaimana sistem penilaian dan penilaian individu (mahasiswa, dosen, tim kurikulum, dan tenaga kependidikan) ditinjau dan direvisi secara berkala?', p: ['Organ yang ditunjuk UPPS memiliki prosedur dalam mengkaji dan merevisi sistem penilaian dan penilaian individu (mahasiswa, dosen, tim kurikulum, dan tenaga kependidikan) yang dilakukan secara berkala.'] },
+  { id: '4.1.1', sub: '4.1', kri: '4', q: 'Bagaimana agar kebijakan seleksi dan penerimaan Maba sesuai dengan kebijakan yang ditetapkan oleh peraturan pemerintah?', p: ['UPPS menetapkan kebijakan seleksi dan penerimaan Maba sesuai dengan persyaratan yang ditetapkan oleh peraturan pemerintah.', 'UPPS memiliki mekanisme cara mengatasi bila kebijakan tersebut tidak sesuai dengan persyaratan pemerintah.'] },
+  { id: '4.1.2', sub: '4.1', kri: '4', q: 'Bagaimana kebijakan seleksi dan penerimaan Maba diterapkan di UPPS?', p: ['UPPS memiliki kebijakan seleksi dan penerimaan Maba sesuai dengan misi UPPS dan bebas dari intervensi pihak yang berkepentingan, mengedepankan sifat afirmatif, inklusif dan adil dengan memberi kesempatan terbuka tanpa membedakan suku, agama, ras, dan antargolongan.', 'UPPS menetapkan pihak yang terlibat dalam pengembangan kebijakan seleksi dan penerimaan Maba.'] },
+  { id: '4.1.3', sub: '4.1', kri: '4', q: 'Bagaimana kebijakan seleksi dan penerimaan Maba dirancang agar bersifat adil dan merata, sesuai dengan kebutuhan lokal?', p: ['UPPS memiliki prosedur untuk merancang kebijakan seleksi dan penerimaan mahasiswa yang adil dan merata dengan memberi kesempatan terbuka tanpa membedakan suku, agama, ras, dan antar golongan dengan mempertimbangkan kebutuhan lokal dan latar belakang yang tidak mampu secara ekonomi dan sosial.', 'UPPS menjamin bahwa mahasiswa yang diterima memenuhi syarat diterima (memiliki potensi serta prestasi mahasiswa dalam bidang akademik dan/atau nonakademik) tanpa diskriminasi (seperti usia, kebangsaan, jenis kelamin, atau agama).'] },
+  { id: '4.1.4', sub: '4.1', kri: '4', q: 'Bagaimana kebijakan seleksi dan penerimaan Maba disosialisasikan?', p: ['UPPS menetapkan kebijakan untuk menyosialisasikan seleksi dan penerimaan Maba ke Masyarakat.'] },
+  { id: '4.1.5', sub: '4.1', kri: '4', q: 'Bagaimana sistem seleksi dan penerimaan Maba, dikaji dan direvisi secara berkala?', p: ['UPPS melakukan prosedur mengkaji dan merevisi sistem seleksi dan penerimaan secara berkala.'] },
+  { id: '4.2.1', sub: '4.2', kri: '4', q: 'Bagaimana dukungan akademik dan layanan konseling pribadi sesuai dengan kebutuhan mahasiswa?', p: ['UPPS menyediakan program dukungan yang tepat untuk memenuhi kebutuhan akademik dan non-akademik mahasiswa .'] },
+  { id: '4.2.2', sub: '4.2', kri: '4', q: 'Bagaimana layanan (akademik dan non- akademik) ini direkomendasikan dan dikomunikasikan kepada mahasiswa dan staf?', p: ['PS menyediakan akses informasi mengenai layanan akademik dan non-akademik tersedia bagi staf dan mahasiswa.'] },
+  { id: '4.2.3', sub: '4.2', kri: '4', q: 'Bagaimana UPPS/program studi berkolaborasi dengan organisasi kemahasiswaan untuk membuat, mengembangkan, dan menerapkan layanan akademik dan non akademik, baik secara prosedural maupun budaya?', p: ['PS mengatur layanan kemahasiswaan yang memenuhi kebutuhan keberagaman mahasiswa, serta memenuhi kebutuhan kearifan lokal/nasional.', 'PS memastikan bahwa mahasiswa dan organisasi kemahasiswaan dilibatkan dalam pengembangan dan penerapan layanan akademik dan non akademik.'] },
+  { id: '4.2.4', sub: '4.2', kri: '4', q: 'Bagaimana kelayakan layanan dinilai, dari segi sumber daya manusia, keuangan, serta sarana dan prasarana?', p: ['PS mengatur layanan akademik dan non akademik yang layak dilakukan dari segi sumber daya manusia, keuangan, serta sarana dan prasarana.'] },
+  { id: '4.2.5', sub: '4.2', kri: '4', q: 'Bagaimana layanan dikaji secara berkala bersama perwakilan mahasiswa untuk memastikan relevansi, aksesibilitas, dan kerahasiaan?', p: ['PS bersama perwakilan mahasiswa memiliki prosedur untuk mengevaluasi efektivitas layanan akademik dan non akademik dengan mengakomodasi perubahan yang terjadi dan dilakukan melalui berbagai metode, misalnya survei, pengaduan, kelompok perwakilan.'] },
+  { id: '4.3.1', sub: '4.3', kri: '4', q: 'Bagaimana institusi pendidikan/UPPS memastikan bahwa lingkungan kerja dan belajar mahasiswa memenuhi standar mutu dan keselamatan mahasiswa?', p: ['PS memiliki mekanisme dan prosedur untuk memastikan bahwa lingkungan kerja dan belajar memenuhi standar mutu dan keselamatan mahasiswa.'] },
+  { id: '4.3.2', sub: '4.3', kri: '4', q: 'Bagaimana PS menghitung dan menentukan beban dan jam belajar praktek klinis?', p: ['PS menghitung dan menetapkan rumusan beban dan jam belajar mahasiswa'] },
+  { id: '4.3.3', sub: '4.3', kri: '4', q: 'Bagaimana PS menerapkan rencana kerja kegiatan mahasiswa, penyediaan layanan, pendidikan, dan program keselamatan kepada mahasiswa ditetapkan, disosialisasikan, dan dilaksanakan?', p: ['PS membuat rencana kerja kegiatan mahasiswa yang bebas dari kekerasan seksual, perundungan dan intoleransi (penerapan ‘kampus sehat’).', 'PS menyosialisasikan rencana belajar penyediaan layanan, pendidikan, dan program keselamatan kepada mahasiswa'] },
+  { id: '4.3.4', sub: '4.3', kri: '4', q: 'Bagaimana UPPS/PS mengatur untuk persiapan dan pelaksanaan ujian dengan tetap menjaga keamanan mahasiswa?', p: ['UPPS/PS menyiapkan jadwal dan melaksanakan proses evaluasi untuk mengikuti ujian.'] },
+  { id: '4.4.1', sub: '4.4', kri: '4', q: 'Bagaimana UPPS memberikan perlindungan hukum/peraturan mahasiswa sehubungan dengan proses pembelajaran, termasuk praktikum di laboratorium, dan praktik?', p: ['UPPS mempunyai kebijakan perlindungan hukum terhadap mahasiswa sehubungan dengan proses pembelajaran, termasuk praktikum di laboratorium, dan praktik.'] },
+  { id: '4.4.2', sub: '4.4', kri: '4', q: 'Bagaimana UPPS memastikan keselamatan mahasiswa secara fisik dan psikologis oleh UPPS?', p: ['UPPS menerapkan mekanisme untuk memastikan potensi risiko terhadap keselamatan mahasiswa secara fisik dan psikologis.'] },
+  { id: '5.1.1', sub: '5.1', kri: '5', q: 'Bagaimana program studi menentukan jumlah dan kualifikasi dosen yang dibutuhkan?', p: ['UPPS dan PS merencanakan jumlah dan kualifikasi dosen yang dibutuhkan.', 'UPPS dan PS mengevaluasi dan mereview beban kerja dosen.'] },
+  { id: '5.1.2', sub: '5.1', kri: '5', q: 'Bagaimana menetapkan jumlah dan kualifikasi dosen agar selaras dengan rancangan, penerapan, dan penjaminan mutu kurikulum?', p: ['UPPS dan PS mengupayakan agar jumlah dan kualifikasi dosen sesuai dengan rancangan, penerapan dan penjaminan mutu kurikulum.', 'UPPS dan PS melakukan perencanaan sumber daya manusia untuk memastikan kecukupan dosen dengan perkembangan UPPS.'] },
+  { id: '5.1.3', sub: '5.1', kri: '5', q: 'Bagaimana UPPS memastikan dosen dan tenaga kependidikan terhindar dari perundungan?', p: ['UPPS/PS memiliki kebijakan untuk mencegah perundungan terhadap dosen dan tenaga kependidikan.', 'UPPS/PS memiliki mekanisme yang menjamin tidak terjadi perundungan dan menyosialisasikannya kepada semua pemangku kepentingan', 'UPPS/PS memiliki program bagi dosen dan tenaga kependidikan yang mungkin mengalami perundungan'] },
+  { id: '5.2.1', sub: '5.2', kri: '5', q: 'Bagaimana cara UPPS menjelaskan regulasi kepada dosen baru dan lama?', p: ['UPPS mendiseminasikan informasi mengenai tanggung jawab dalam pembelajaran, penelitian, dan pengabdian kepada masyarakat bagi dosen baru dan dosen lama.', 'UPPS menyosialisasikan kinerja yang diharapkan sesuai kode etik dan standar keselamatan pasien, mahasiswa, dan lingkungan kepada dosen baru dan dosen lama.'] },
+  { id: '5.2.2', sub: '5.2', kri: '5', q: 'Bagaimana UPPS dan Program studi menetapkan mekanisme untuk mengatur dan mengevaluasi kinerja dan perilaku dosen?', p: ['UPPS dan PS menetapkan mekanisme penilaian kinerja dan perilaku dosen.', 'UPPS menyosialisasikan mekanisme evaluasi kinerja dan perilaku dosen.', 'UPPS memiliki kebijakan dan prosedur untuk mempertahankan keberadaan dosen, pemberian penghargaan, penurunan pangkat dan pemberhentian.'] },
+  { id: '5.3.1', sub: '5.3', kri: '5', q: 'Informasi apa yang diberikan UPPS kepada dosen baru dan dosen lama mengenai fasilitasi atau pengembangan profesional berkelanjutan?', p: ['UPPS memiliki dan menerapkan kebijakan program pengembangan profesional berkelanjutan dan peningkatan jenjang karier bagi dosen serta disosialisasikan.'] },
+  { id: '5.3.2', sub: '5.3', kri: '5', q: 'Bagaimana mekanisme UPPS dalam mendukung pengembangan professional berkelanjutan?', p: ['UPPS memiliki mekanisme pemberian dukungan untuk pengembangan professional berkelanjutan bagi dosen.'] },
+  { id: '5.4.1', sub: '5.4', kri: '5', q: 'Bagaimana UPPS menentukan jumlah dan kualifikasi tenaga kependidikan yang dibutuhkan?', p: ['UPPS memiliki pedoman untuk menghitung jumlah dan kualifikasi tendik yang dibutuhkan.', 'UPPS memantau dan mereview kinerja tendik.'] },
+  { id: '5.4.2', sub: '5.4', kri: '5', q: 'Bagaimana memonitoring dan evaluasi kinerja tendik untuk meningkatkan kualitas layanan?', p: ['UPPS memiliki sistem monitoring dan evaluasi kinerja tendik.', 'UPPS melaksanakan monitoring dan evaluasi kinerja tendik dalam memberikan layanan.', 'UPPS melakukan analisis hasil monev dan melaksanakan tindak lanjut yang relevan.'] },
+  { id: '5.5.1', sub: '5.5', kri: '5', q: 'Bagaimana program studi menjamin relevansi penelitian dosen dalam mendukung pencapaian visi misi dan unggulan program studi serta monitoring, evaluasi, dan tindak lanjutnya?', p: ['UPPS memiliki kebijakan pelaksanaan penelitian dan pelibatan mahasiswa dalam penelitian dosen serta disosialisasikan', 'PS memastikan ketersediaan dan kesesuaian roadmap penelitian dosen dengan visi misi dan unggulan PS, roadmap penelitian UPPS, dan dilaksanakan secara konsisten.', 'PS memiliki mekanisme monitoring dan evaluasi untuk mengatur relevansi penelitian dosen dalam mendukung pencapaian visi, misi dan unggulan program studi.', 'PS melakukan tindak lanjut hasil monev penelitian dosen.'] },
+  { id: '5.5.2', sub: '5.5', kri: '5', q: 'Bagaimana integrasi hasil penelitian dalam kegiatan pembelajaran?', p: ['PS memiliki kebijakan terkait integrasi hasil penelitian dosen ke dalam kegiatan pembelajaran.', 'UPPS melaksanakan implementasi terkait integrasi terhadap hasil Penelitian dalam kegiatan pembelajaran', 'UPPS melaksanakan monitoring dan evaluasi terkait integrasi hasil Penelitian dalam kegiatan pembelajaran'] },
+  { id: '5.6.1', sub: '5.6', kri: '5', q: 'Bagaimana upaya Program studi menjamin relevansi Pengabdian Kepada Masyarakat (PkM) dosen dalam mendukung pencapaian visi misi dan keunggulan Program studi serta monitoring, evaluasi dan tindak lanjutnya?', p: ['UPPS memiliki kebijakan pelaksanaan PkM dan pelibatan mahasiswa dalam PkM dosen serta disosialisasikan', 'PS memastikan ketersediaan dan kesesuaian roadmap PkM dosen dengan visi misi dan unggulan PS, roadmap PkM UPPS, dan dilaksanakan secara konsisten.', 'UPPS memiliki mekanisme monitor dan evaluasi roadmap serta tindak lanjut hasil monev kegiatan PkM dosen dalam mendukung pencapaian visi, misi dan unggulan PS.'] },
+  { id: '5.6.2', sub: '5.6', kri: '5', q: 'Bagaimana integrasi hasil PkM dalam kegiatan pembelajaran?', p: ['UPPS memiliki kebijakan terkait integrasi hasil PkM dosen ke dalam kegiatan pembelajaran.', 'UPPS melaksanakan implementasi terkait integrasi terhadap hasil PkM dalam kegiatan pembelajaran', 'UPPS melaksanakan monitoring dan evaluasi terkait integrasi hasil PkM dalam kegiatan pembelajaran'] },
+  { id: '6.1.1', sub: '6.1', kri: '6', q: 'Bagaimana program studi menentukan kecukupan infrastruktur fisik (sarana dan prasarana) yang disediakan untuk pembelajaran teori dan praktik yang sesuai dengan kebutuhan mencapai standar kompetensi lulusan diploma tiga Keperawatan?', p: ['UPPS memiliki infrastruktur fisik (sarana dan prasarana) untuk pembelajaran teori dan praktik yang ditentukan dalam kurikulum yang up to date dan berfungsi termasuk untuk mahasiswa berkebutuhan khusus.', 'UPPS menerapkan sistem keselamatan dan keamanan mahasiswa di semua lokasi pembelajaran.', 'UPPS menyiapkan anggaran yang memadai untuk pembangunan, pemeliharaan, dan peningkatan sarana dan prasarana.'] },
+  { id: '6.2.1', sub: '6.2', kri: '6', q: 'Bagaimana Program Studi memastikan sumberdaya pembelajaran praktik klinis dilaksanakan secara konsisten sesuai kurikulum?', p: ['PS memastikan sumberdaya pembelajaran praktik klinis dilaksanakan secara konsisten sesuai kurikulum dan disosialisaikan kepada dosen, pembimbing klinik dan mahasiswa.'] },
+  { id: '6.2.2', sub: '6.2', kri: '6', q: 'Bagaimana program studi menyelenggarakan program pembelajaran praktikum bagi mahasiswa diploma tiga keperawatan baik praktikum laboratorium dan praktik klinik keperawatan di layanan kesehatan klinik dan komunitas yang mendukung capaian pembelajaran lulusan?', p: ['PS memastikan program pembelajaran praktikum bagi mahasiswa baik praktikum laboratorium dan praktik klinik keperawatan di layanan kesehatan klinik dan komunitas yang mendukung capaian pembelajaran lulusan diploma tiga Keperawatan.'] },
+  { id: '6.2.3', sub: '6.2', kri: '6', q: 'Bagaimana Program Studi memastikan bahwa mahasiswa memiliki akses yang memadai terhadap fasilitas klinis?', p: ['PS merencanakan dan menggunakan Fasilitas klinis yang dapat dimanfaatkan oleh mahasiswa untuk pengajaran praktikum keperawatan klinis.', 'PS memiliki program ’early clinical exposure’ bagi mahasiswa sehingga mahasiswa dapat mengakses fasilitasi klinis untuk mendukung capaian pembelajaran.', 'PS memastikan fasilitas klinik sudah melakukan program monitoring dan evaluasi secara reguler'] },
+  { id: '6.2.4', sub: '6.2', kri: '6', q: 'Bagaimana program studi mengatur penempatan mahasiswa dalam praktik klinik sesuai capaian pembelajaran?', p: ['PS merencanakan dan mengimplementasikan penempatan mahasiswa (rotasi klinik) ditatanan pelayanan kesehatan rumah sakit dan komunitas sesuai dengan capaian pembelajaran.'] },
+  { id: '6.2.5', sub: '6.2', kri: '6', q: 'Bagaimana program studi melibatkan dosen dan pembimbing klinis dalam rangkaian praktik klinis sesuai capaian pembelajaran lulusan?', p: ['PS mengatur jumlah dan kualifikasi dosen dan pembimbing klinis dalam praktik klinis sesuai capaian pembelajaran lulusan diploma tiga Keperawatan.', 'PS menyosialisasikan peran dam tanggung jawab dosen dan pembimbing klinis dalam pembelajaran praktik keperawatan klinik.'] },
+  { id: '6.3.1', sub: '6.3', kri: '6', q: 'Bagaimana UPPS menyediakan sistem informasi yang dibutuhkan sivitas akademik?', p: ['UPPS memiliki dan melaksanakan kebijakan dalam menyediakan sistem informasi sesuai kebutuhan sivitas akademik.'] },
+  { id: '6.3.2', sub: '6.3', kri: '6', q: 'Bagaimana UPPS melakukan monitoring dan evaluasi kecukupan dan aksesibilitas sistem informasi yang disediakan?', p: ['UPPS melakukan monitoring dan evaluasi kecukupan dan aksesibilitas sistem informasi yang disediakan secara konsisten.'] },
+  { id: '6.3.3', sub: '6.3', kri: '6', q: 'Bagaimana UPPS memastikan bahwa semua mahasiswa dan dosen memiliki akses terhadap informasi yang dibutuhkan?', p: ['UPPS menerapkan mekanisme dan prosedur bagi mahasiswa dan dosen mendapatkan akses terhadap informasi yang dibutuhkan sesuai dengan perkembangan teknologi terbaru.'] },
+  { id: '6.4.1', sub: '6.4', kri: '6', q: 'Bagaimana UPPS menerapkan kebijakan dan mengalokasikan anggaran untuk mendukung pencapaian visi, misi?', p: ['UPPS menerapkan kebijakan dan mengalokasikan anggaran untuk mendukung pencapaian visi, misi.'] },
+  { id: '6.4.2', sub: '6.4', kri: '6', q: 'Bagaimana UPPS memastikan ketersediaan sumber daya keuangan yang cukup dan berkelanjutan untuk mendukung program di semua lokasi?', p: ['UPPS memiliki sumber daya keuangan yang cukup dan berkelanjutan untuk mendukung program di semua lokasi.'] },
+  { id: '6.4.3', sub: '6.4', kri: '6', q: 'Bagaimana UPPS melakukan monitoring dan evaluasi pengelolaan sumberdaya keuangan melalui audit internal dan eksternal serta menindaklanjuti hasil audit tersebut untuk perbaikan dan pengembangan?', p: ['UPPS melakukan monitoring dan evaluasi pengelolaan sumberdaya keuangan melalui audit internal dan eksternal serta menindaklanjuti hasil audit tersebut untuk perbaikan dan pengembangan.'] },
+  { id: '7.1.1', sub: '7.1', kri: '7', q: 'Bagaimana sistem penjaminan mutu internal dilaksanakan di UPPS dan PS dan disosialisasikan pada pemangku kepentingan internal dan eksternal?', p: ['UPPS dan PS memiliki sistem penjaminan mutu internal yang diimplementasikan.', 'UPPS dan PS memiliki kriteria dan metode (termasuk monitoring, pengukuran, dan indikator kinerja terkait) perubahan yang diperlukan untuk memastikan operasi dan kontrol yang efektif.', 'UPPS dan PS menentukan dan memastikan ketersediaan sumber daya yang dibutuhkan dalam proses.', 'UPPS dan PS memberikan informasi tentang SPMI kepada pemangku internal dan eksternal.'] },
+  { id: '7.1.2', sub: '7.1', kri: '7', q: 'Bagaimana pembagian tugas dan wewenang di lembaga penjaminan mutu internal?', p: ['UPPS dan PS memberikan tanggung jawab dan wewenang kepada tim penjaminan mutu untuk menjamin bahwa sistem manajemen mutu sesuai dengan persyaratan standar yang digunakan.'] },
+  { id: '7.1.3', sub: '7.1', kri: '7', q: 'Bagaimana sumber daya dikelola untuk penjaminan mutu?', p: ['UPPS memiliki sumber daya yang diperlukan untuk penerapan, pemeliharaan, dan peningkatan berkelanjutan sistem penjaminan mutu.'] },
+  { id: '7.1.4', sub: '7.1', kri: '7', q: 'Bagaimana sistem penjaminan mutu digunakan untuk meningkatkan mutu tridarma perguruan tinggi dan memastikan bahwa dilakukan pembaruan yang berkelanjutan?', p: ['UPPS memanfaatkan hasil dari sistem penjaminan mutu untuk mengidentifikasi, mengkaji, dan mengendalikan perubahan yang dibuat selama, atau setelah perancangan dan pengembangan program pendidikan.', 'UPPS mengevaluasi kinerja dan efektivitas program pendidikan', 'UPPS mengidentifikasi dan menetapkan peluang untuk perbaikan dan menerapkan tindakan yang diperlukan untuk memenuhi kebutuhan pemangku kepentingan dan untuk meningkatkan kepuasan pemangku kepentingan.'] },
+  { id: '8.1.1', sub: '8.1', kri: '8', q: 'Bagaimana dan oleh badan/lembaga mana keputusan tentang struktur organisasi dibuat?', p: ['UPPS memiliki kebijakan dalam struktur tata kelola untuk mencapai visi, misi, dan unggulan.', 'UPPS menerapkan struktur tata kelola dengan jelas termasuk keanggotaan, tugas pokok dan fungsi, tanggung jawab, serta mekanisme pelaporannya.'] },
+  { id: '8.1.2', sub: '8.1', kri: '8', q: 'Bagaimana proses dan unit pembelajaran, penelitian, dan pengabdian kepada masyarakat diatur di UPPS dan dapat diakses oleh seluruh pemangku kepentingan?', p: ['UPPS memiliki unit/lembaga yang bertanggungjawab untuk mengatur kegiatan pembelajaran, penelitian, dan pengabdian kepada masyarakat.', 'UPPS melakukan sosialisasi unit/lembaga yang mengatur kegiatan pembelajaran, penelitian, dan pengabdian kepada masyarakat yang dapat diakses oleh pemangku kepentingan.'] },
+  { id: '8.1.3', sub: '8.1', kri: '8', q: 'Bagaimana peraturan tata kelola digunakan untuk memonitor kinerja UPPS?', p: ['UPPS memiliki peraturan tata kelola yang digunakan untuk memonitor kinerja UPPS.'] },
+  { id: '8.2.1', sub: '8.2', kri: '8', q: 'Bagaimana keterlibatan mahasiswa dan dosen dalam pengambilan keputusan dan fungsi UPPS/PS?', p: ['UPPS/PS mempunyai kebijakan pelibatan mahasiswa dan dosen dalam pengambilan keputusan dan fungsi UPPS.'] },
+  { id: '8.3.1', sub: '8.3', kri: '8', q: 'Bagaimana struktur administrasi dan proses mendukung fungsi UPPS?', p: ['UPPS memiliki kebijakan tentang struktur administrasi untuk mengakomodasi keterlaksanaan fungsi UPPS.'] },
+  { id: '8.3.2', sub: '8.3', kri: '8', q: 'Bagaimana prosedur pelaporan administrasi terkait pembelajaran, penelitian, dan pengabdian kepada masyarakat?', p: ['UPPS memiliki dan melaksanakan mekanisme prosedur pelaporan administrasi kegiatan pembelajaran, penelitian, dan pengabdian kepada masyarakat.'] },
+  { id: '8.3.3', sub: '8.3', kri: '8', q: 'Bagaimana mekanisme pengambilan keputusan untuk mendukung fungsi UPPS?', p: ['UPPS memiliki dan melaksanakan mekanisme pengambilan keputusan untuk mendukung fungsi UPPS.'] },
+];
+// ========== IndexedDB for file storage ==========
+const DB_NAME = 'akreditasi_files_db';
+const DB_VER = 1;
+const STORE = 'files';
+let filesIndex = {}; // { elemId: [{name, size, type, uploadedAt}] } metadata for UI
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve(req.result);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'key' });
+    };
+  });
+}
+async function putFileDB(elemId, fileName, blob) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE], 'readwrite');
+    const store = tx.objectStore(STORE);
+    const key = elemId + '::' + fileName;
+    const req = store.put({ key, elemId, fileName, blob, size: blob.size, type: blob.type || 'application/octet-stream', uploadedAt: Date.now() });
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve();
+  });
+}
+async function getAllFilesDB() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE], 'readonly');
+    const req = tx.objectStore(STORE).getAll();
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve(req.result || []);
+  });
+}
+async function deleteFileDB(elemId, fileName) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE], 'readwrite');
+    const req = tx.objectStore(STORE).delete(elemId + '::' + fileName);
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve();
+  });
+}
+async function clearAllFilesDB() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE], 'readwrite');
+    const req = tx.objectStore(STORE).clear();
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => resolve();
+  });
+}
+async function refreshFilesIndex() {
+  const all = await getAllFilesDB();
+  filesIndex = {};
+  all.forEach(f => {
+    if (!filesIndex[f.elemId]) filesIndex[f.elemId] = [];
+    filesIndex[f.elemId].push({ name: f.fileName, size: f.size, type: f.type, uploadedAt: f.uploadedAt });
+  });
+  Object.values(filesIndex).forEach(arr => arr.sort((a,b) => a.name.localeCompare(b.name)));
+}
+
+function sanitize(s) { return String(s).replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_').substring(0, 60); }
+function humanSize(b) { if (b < 1024) return b + ' B'; if (b < 1048576) return (b/1024).toFixed(1) + ' KB'; return (b/1048576).toFixed(2) + ' MB'; }
+function fileIconFor(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  if (['pdf'].includes(ext)) return '\uD83D\uDCD5';
+  if (['doc','docx'].includes(ext)) return '\uD83D\uDCDD';
+  if (['xls','xlsx','csv'].includes(ext)) return '\uD83D\uDCCA';
+  if (['ppt','pptx'].includes(ext)) return '\uD83D\uDCFD\uFE0F';
+  if (['jpg','jpeg','png','gif','webp','bmp'].includes(ext)) return '\uD83D\uDDBC\uFE0F';
+  if (['zip','rar','7z'].includes(ext)) return '\uD83D\uDCE6';
+  return '\uD83D\uDCC4';
+}
+
+async function onFileUpload(elemId, files) {
+  if (!files.length) return;
+  let okCount = 0;
+  for (const f of Array.from(files)) {
+    try {
+      // Cap at 25 MB per file to keep IndexedDB healthy
+      if (f.size > 25 * 1024 * 1024) { showToast(`${f.name} > 25 MB, dilewati.`); continue; }
+      await putFileDB(elemId, f.name, f);
+      okCount++;
+    } catch (e) { console.error(e); showToast('Gagal upload ' + f.name); }
+  }
+  await refreshFilesIndex();
+  renderPanel(activeTab);
+  if (okCount) showToast(`${okCount} dokumen ditambahkan ke Elemen ${elemId}.`);
+}
+
+async function removeFile(elemId, fileName) {
+  if (!confirm(`Hapus dokumen "${fileName}" dari Elemen ${elemId}?`)) return;
+  await deleteFileDB(elemId, fileName);
+  await refreshFilesIndex();
+  renderPanel(activeTab);
+  showToast('Dokumen dihapus.');
+}
+
+async function exportZIP() {
+  if (typeof JSZip === 'undefined') { showToast('JSZip belum ter-load, coba refresh halaman.'); return; }
+  const all = await getAllFilesDB();
+  if (!all.length) { showToast('Belum ada dokumen untuk diunduh.'); return; }
+  showToast(`Menyiapkan ZIP dari ${all.length} dokumen...`);
+  const zip = new JSZip();
+  all.forEach(f => {
+    const item = ITEMS.find(i => i.id === f.elemId);
+    if (!item) return;
+    const k = KRITERIA.find(kk => kk.id === item.kri);
+    const kFolder = `K${k.id}_${sanitize(k.title)}`;
+    const subFolder = `${item.sub}_${sanitize((SUBCRITS[item.sub]||'').substring(0, 50))}`;
+    const fileName = `${f.elemId}_${sanitize(f.fileName.replace(/\.[^.]+$/, ''))}.${f.fileName.split('.').pop()}`;
+    zip.file(`${kFolder}/${subFolder}/${fileName}`, f.blob);
+  });
+  // Metadata & readme
+  const meta = {
+    exported_at: new Date().toISOString(),
+    rujukan: 'LAM-PTKes Buku II 2026 (SK 044/SK/K/08.2026)',
+    program_studi: state.meta.namaPs,
+    upps: state.meta.upps,
+    tahun_pengajuan: state.meta.tahun,
+    target_status: state.meta.status,
+    koordinator_gjm: state.meta.gjm,
+    records: Object.fromEntries(ITEMS.map(i => [i.id, {
+      status: state.records[i.id]?.status || 'Belum Dinilai',
+      lokasi: state.records[i.id]?.lokasi || '',
+      pic: state.records[i.id]?.pic || '',
+      catatan: state.records[i.id]?.note || '',
+      files: (filesIndex[i.id]||[]).map(f => f.name)
+    }]))
+  };
+  zip.file('_METADATA.json', JSON.stringify(meta, null, 2));
+  const readme = `CHECKLIST KELENGKAPAN DOKUMEN AKREDITASI
+Program Studi: ${state.meta.namaPs || '-'}
+UPPS: ${state.meta.upps || '-'}
+Tahun Pengajuan: ${state.meta.tahun || '-'}
+Target: ${state.meta.status || '-'}
+Koordinator GJM: ${state.meta.gjm || '-'}
+Diekspor: ${new Date().toLocaleString('id-ID')}
+
+Rujukan: LAM-PTKes Buku II 2026 (SK 044/SK/K/08.2026)
+8 Kriteria / 28 Sub-Kriteria / 93 Elemen Utama
+
+STRUKTUR FOLDER:
+K{n}_{NamaKriteria}/
+  {subId}_{NamaSubKriteria}/
+    {elemenId}_{namafile}.{ext}
+
+Contoh:
+K1_VMTS/1.1_Pernyataan_Visi/1.1.1_notulen_perumusan.pdf
+
+File _METADATA.json berisi status, PIC, catatan, dan daftar file per elemen.
+Untuk restore ke tool: buka index.html checklist, klik "Import ZIP", pilih file ZIP ini.
+`;
+  zip.file('README.txt', readme);
+  const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Audit_D3Kep_${sanitize(state.meta.namaPs||'UMMAH')}_${new Date().toISOString().slice(0,10)}.zip`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`ZIP siap diunduh (${all.length} dokumen, ${humanSize(blob.size)}).`);
+}
+
+async function importZIP(input) {
+  if (!input.files.length) return;
+  if (typeof JSZip === 'undefined') { showToast('JSZip belum ter-load.'); return; }
+  const file = input.files[0];
+  try {
+    showToast('Membaca ZIP...');
+    const zip = await JSZip.loadAsync(file);
+    let imported = 0, skipped = 0;
+    const entries = Object.values(zip.files).filter(z => !z.dir);
+    for (const z of entries) {
+      const path = z.name;
+      if (path.endsWith('_METADATA.json') || path.endsWith('README.txt')) continue;
+      const fileName = path.split('/').pop();
+      // Extract elemId from filename pattern N.N.N_...
+      const m = fileName.match(/^(\d+\.\d+\.\d+)_(.+)$/);
+      if (!m) { skipped++; continue; }
+      const elemId = m[1];
+      const origName = m[2];
+      // Verify elemId is a valid element
+      if (!ITEMS.find(i => i.id === elemId)) { skipped++; continue; }
+      const blob = await z.async('blob');
+      await putFileDB(elemId, origName, blob);
+      imported++;
+    }
+    // Try restore metadata (status, pic, catatan, lokasi)
+    const metaEntry = zip.files['_METADATA.json'];
+    if (metaEntry) {
+      try {
+        const txt = await metaEntry.async('string');
+        const meta = JSON.parse(txt);
+        if (meta.records && confirm(`Ditemukan metadata status & catatan di ZIP. Restore juga? (Isi saat ini akan diganti.)`)) {
+          Object.keys(meta.records).forEach(id => {
+            if (state.records[id]) {
+              const r = meta.records[id];
+              state.records[id].status = r.status === 'Belum Dinilai' ? '' : r.status;
+              state.records[id].lokasi = r.lokasi || '';
+              state.records[id].pic = r.pic || '';
+              state.records[id].note = r.catatan || '';
+            }
+          });
+          if (meta.program_studi) state.meta.namaPs = meta.program_studi;
+          if (meta.upps) state.meta.upps = meta.upps;
+          if (meta.tahun_pengajuan) state.meta.tahun = meta.tahun_pengajuan;
+          if (meta.target_status) state.meta.status = meta.target_status;
+          if (meta.koordinator_gjm) state.meta.gjm = meta.koordinator_gjm;
+          saveState();
+          bindMeta();
+        }
+      } catch(e) { console.warn('Metadata restore failed', e); }
+    }
+    input.value = '';
+    await refreshFilesIndex();
+    renderAll();
+    showToast(`Import selesai: ${imported} dokumen${skipped?', '+skipped+' dilewati':''}.`);
+  } catch (e) {
+    console.error(e);
+    showToast('Gagal baca ZIP: ' + e.message);
+  }
+}
+
+let state = loadState();
+let activeTab = '1';
+let pieMode = 'status';
+let activeFilter = null;
+let openDetails = {};  // {subId: 'panduan'|'dokumen'|null}
+let openPemenuhan = {}; // {elemId: true}
+
+function defaultState() {
+  return {
+    meta: { namaPs: 'D-III Keperawatan', upps: 'FIKES UMMAH Bireuen', tahun: '', status: 'Terakreditasi', gjm: '', tanggal: '' },
+    records: Object.fromEntries(ITEMS.map(i => [i.id, { status: '', note: '', lokasi: '', pic: '' }]))
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    return { meta: { ...base.meta, ...(parsed.meta || {}) }, records: { ...base.records, ...(parsed.records || {}) } };
+  } catch { return defaultState(); }
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.innerHTML = '<span>\u2728</span> ' + msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function bindMeta() {
+  const map = [['mNamaPs','namaPs'],['mUpps','upps'],['mTahun','tahun'],['mStatus','status'],['mGjm','gjm'],['mTanggal','tanggal']];
+  map.forEach(([id, key]) => {
+    const input = document.getElementById(id);
+    input.value = state.meta[key] || '';
+    const h = () => { state.meta[key] = input.value; saveState(); renderReport(); };
+    input.addEventListener('input', h);
+    input.addEventListener('change', h);
+  });
+}
+function renderTabs() {
+  const nav = document.getElementById('tabNav');
+  nav.innerHTML = KRITERIA.map(k => {
+    const items = ITEMS.filter(i => i.kri === k.id);
+    const filled = items.filter(i => state.records[i.id]?.status).length;
+    const pct = items.length ? Math.round((filled / items.length) * 100) : 0;
+    return `
+      <button class="tab-btn ${activeTab === k.id ? 'active' : ''}" data-tab="${k.id}" type="button" onclick="switchTab('${k.id}')">
+        <div class="tab-meta"><span class="tab-label">${k.icon} K${k.id}. ${k.title}</span><span class="tab-counter">${filled}/${items.length}</span></div>
+        <div class="tab-progress"><div class="tab-progress-fill" style="width:${pct}%"></div></div>
+      </button>`;
+  }).join('');
+}
+
+function escAttr(s) { return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderPanels() {
+  const panels = document.getElementById('panels');
+  panels.innerHTML = KRITERIA.map(k => `<div id="panel-${k.id}" class="tab-panel" style="display:${activeTab === k.id ? 'block' : 'none'};"></div>`).join('');
+  KRITERIA.forEach(k => renderPanel(k.id));
+}
+
+function renderPanel(kriId) {
+  const panel = document.getElementById('panel-' + kriId);
+  const items = ITEMS.filter(i => i.kri === kriId).filter(i => {
+    if (!activeFilter) return true;
+    if (activeFilter.type === 'kri') return true;
+    const st = state.records[i.id]?.status || 'Belum Dinilai';
+    return st === activeFilter.value;
+  });
+  if (!items.length) { panel.innerHTML = `<div class="empty-state"><div class="ico">&#128269;</div><div>Tidak ada elemen yang cocok dengan filter aktif.</div></div>`; return; }
+  const groups = {};
+  items.forEach(it => { (groups[it.sub] = groups[it.sub] || []).push(it); });
+  let html = '';
+  Object.keys(groups).sort().forEach(subId => {
+    const subItems = groups[subId];
+    const allSubItems = ITEMS.filter(i => i.sub === subId);
+    const filled = allSubItems.filter(i => state.records[i.id]?.status).length;
+    const panduanText = PANDUAN[subId];
+    const dokumenList = DOKUMEN[subId];
+    const detailOpen = openDetails[subId];
+    html += `
+      <div class="subcrit-block">
+        <div class="subcrit-head">
+          <span class="subcrit-id">${subId}</span>
+          <span class="subcrit-title">${escHtml(SUBCRITS[subId] || '')}</span>
+          <span class="subcrit-stat">${filled}/${allSubItems.length} terisi</span>
+          <div class="subcrit-tools">
+            ${panduanText ? `<button type="button" class="sc-chip ${detailOpen==='panduan'?'active':''}" onclick="toggleDetail('${subId}','panduan')">&#128100;&#8205;&#9878;&#65039; Panduan Asesor</button>` : ''}
+            ${dokumenList ? `<button type="button" class="sc-chip ${detailOpen==='dokumen'?'active':''}" onclick="toggleDetail('${subId}','dokumen')">&#128193; Dokumen Pendukung</button>` : ''}
+          </div>
+        </div>
+        <div class="subcrit-detail ${detailOpen?'open':''}">
+          ${detailOpen==='panduan' && panduanText ? `<div class="detail-section"><div class="detail-head">&#128100;&#8205;&#9878;&#65039; Panduan untuk Asesor</div><div class="detail-text">${escHtml(panduanText)}</div></div>` : ''}
+          ${detailOpen==='dokumen' && dokumenList ? `<div class="detail-section"><div class="detail-head">&#128193; Dokumen Pendukung yang Perlu Disediakan</div><ul class="detail-list">${dokumenList.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul></div>` : ''}
+        </div>
+      </div>
+    `;
+    html += subItems.map(item => {
+      const rec = state.records[item.id] || { status: '', note: '', lokasi: '', pic: '' };
+      const pemOpen = openPemenuhan[item.id];
+      const pemLen = (item.p || []).length;
+      return `
+        <article class="item-card" data-status="${rec.status || ''}">
+          <div class="item-head">
+            <div class="item-main">
+              <span class="elemen-id">&#128218; Elemen ${item.id}</span>
+              <p class="item-question">${escHtml(item.q)}</p>
+              <button type="button" class="pemenuhan-toggle" onclick="togglePem('${item.id}')">${pemOpen?'&#9662;':'&#9656;'} Pemenuhan Elemen (${pemLen})</button>
+              <div class="pemenuhan-box ${pemOpen?'open':''}">
+                <div class="pemenuhan-head">&#9881;&#65039; Pemenuhan Terhadap Elemen Utama</div>
+                <ul class="pemenuhan-list">${(item.p || []).map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>
+              </div>
+            </div>
+            <div class="pill-group">
+              ${STATUSES.map(st => `<button type="button" class="status-pill ${rec.status === st ? 'active' : ''}" data-val="${st}" onclick="setStatus('${item.id}','${st}')"><span class="p-ico">${STATUS_ICONS[st]}</span> ${st}</button>`).join('')}
+            </div>
+          </div>
+          <div class="item-fields">
+            <div class="mini-field"><label>&#128193; Lokasi / Link Dokumen</label><input type="text" placeholder="Path, Google Drive, atau nama file..." value="${escAttr(rec.lokasi)}" oninput="setField('${item.id}','lokasi',this.value)" /></div>
+            <div class="mini-field"><label>&#128100; PIC / Penanggung Jawab</label><input type="text" placeholder="Nama PIC dokumen..." value="${escAttr(rec.pic)}" oninput="setField('${item.id}','pic',this.value)" /></div>
+          </div>
+          <div class="mini-field" style="margin-top:8px;"><label>&#128221; Catatan GJM / Temuan</label><textarea placeholder="Catatan temuan atau rencana tindak lanjut..." oninput="setField('${item.id}','note',this.value)">${escHtml(rec.note)}</textarea></div>
+          <div class="file-upload-area">
+            <div class="file-upload-head">
+              <span class="file-upload-title">&#128206; Dokumen Terupload (${(filesIndex[item.id]||[]).length})</span>
+              <label class="file-upload-label">&#128228; Upload Dokumen<input type="file" multiple onchange="onFileUpload('${item.id}', this.files)" /></label>
+            </div>
+            <div class="file-list">
+              ${(filesIndex[item.id]||[]).map(f => `
+                <div class="file-chip">
+                  <div class="file-info"><span class="file-ico">${fileIconFor(f.name)}</span><span class="name" title="${escAttr(f.name)}">${escHtml(f.name)}</span></div>
+                  <span class="size">${humanSize(f.size)}</span>
+                  <button type="button" class="remove" onclick="removeFile('${item.id}', ${JSON.stringify(f.name)})" title="Hapus dokumen">&#10060;</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  });
+  panel.innerHTML = html;
+}
+
+function togglePem(id) { openPemenuhan[id] = !openPemenuhan[id]; renderPanel(activeTab); }
+function toggleDetail(subId, kind) {
+  openDetails[subId] = openDetails[subId] === kind ? null : kind;
+  renderPanel(activeTab);
+}
+function setStatus(id, val) { const cur = state.records[id]?.status; state.records[id].status = cur === val ? '' : val; saveState(); renderAll(); }
+function setField(id, field, val) { state.records[id][field] = val; saveState(); renderReport(); }
+function switchTab(tab) { activeTab = tab; document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab)); document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none'); const el = document.getElementById('panel-' + tab); if (el) el.style.display = 'block'; }
+function setPieMode(mode) { pieMode = mode; document.getElementById('modeStatusBtn').classList.toggle('active', mode === 'status'); document.getElementById('modeKriBtn').classList.toggle('active', mode === 'kri'); renderPie(); }
+function toggleFilter(type, value) { if (activeFilter && activeFilter.type === type && activeFilter.value === value) activeFilter = null; else { activeFilter = { type, value }; if (type === 'kri') switchTab(value); } renderPanels(); renderPie(); updateFilterBar(); }
+function clearFilter() { activeFilter = null; renderPanels(); renderPie(); updateFilterBar(); }
+function updateFilterBar() {
+  const info = document.getElementById('filterInfo');
+  const btn = document.getElementById('clearFilterBtn');
+  if (activeFilter) { const label = activeFilter.type === 'status' ? activeFilter.value : ('Kriteria ' + activeFilter.value); info.innerHTML = `&#127919; Filter aktif: <strong>${label}</strong>`; btn.style.display = 'inline-block'; }
+  else { info.innerHTML = '&#128269; Menampilkan semua elemen. Klik pie atau legenda untuk memfilter.'; btn.style.display = 'none'; }
+}
+function polarToCartesian(cx, cy, r, angleDeg) { const rad = (angleDeg - 90) * Math.PI / 180; return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) }; }
+function slicePath(cx, cy, r, s, e) { if (e - s >= 359.99) return `M ${cx} ${cy-r} A ${r} ${r} 0 1 0 ${cx-0.01} ${cy-r} Z`; const a = polarToCartesian(cx, cy, r, e); const b = polarToCartesian(cx, cy, r, s); const large = e - s > 180 ? 1 : 0; return `M ${cx} ${cy} L ${a.x} ${a.y} A ${r} ${r} 0 ${large} 0 ${b.x} ${b.y} Z`; }
+
+function renderPie() {
+  const svg = document.getElementById('pieSvg');
+  const legend = document.getElementById('pieLegend');
+  const tooltip = document.getElementById('pieTooltip');
+  let segments = [];
+  if (pieMode === 'status') {
+    const counts = { 'Lengkap': 0, 'Perlu Revisi': 0, 'Belum Ada': 0, 'N/A': 0, 'Belum Dinilai': 0 };
+    ITEMS.forEach(i => counts[state.records[i.id]?.status || 'Belum Dinilai']++);
+    segments = [
+      { key: 'Lengkap', label: 'Lengkap', value: counts['Lengkap'], color: '#16A34A', filterType: 'status' },
+      { key: 'Perlu Revisi', label: 'Perlu Revisi', value: counts['Perlu Revisi'], color: '#F59E0B', filterType: 'status' },
+      { key: 'Belum Ada', label: 'Belum Ada', value: counts['Belum Ada'], color: '#DC2626', filterType: 'status' },
+      { key: 'N/A', label: 'N/A', value: counts['N/A'], color: '#64748B', filterType: 'status' },
+      { key: 'Belum Dinilai', label: 'Belum Dinilai', value: counts['Belum Dinilai'], color: '#CBD5E1', filterType: 'status' }
+    ];
+  } else {
+    segments = KRITERIA.map(k => {
+      const items = ITEMS.filter(i => i.kri === k.id);
+      const ok = items.filter(i => state.records[i.id]?.status === 'Lengkap').length;
+      return { key: k.id, label: `K${k.id} ${k.title} (${ok}/${items.length})`, value: Math.max(items.length, 0.001), raw: ok, color: k.color, filterType: 'kri' };
+    });
+  }
+  const total = segments.reduce((a,b) => a + b.value, 0) || 1;
+  let angle = 0;
+  const paths = segments.map(seg => {
+    const sweep = (seg.value / total) * 360;
+    const d = slicePath(100, 100, 88, angle, angle + sweep);
+    angle += sweep;
+    const displayVal = pieMode === 'status' ? seg.value : seg.value;
+    const base = pieMode === 'status' ? ITEMS.length : ITEMS.length;
+    const pct = base ? Math.round((displayVal / base) * 100) : 0;
+    return `<path class="pie-slice" d="${d}" fill="${seg.color}" stroke="#fff" stroke-width="2.5" onclick="toggleFilter('${seg.filterType}','${seg.key}')" onmousemove="moveTip(event,'${seg.label.replace(/'/g,'\\\'')}: ${displayVal} (${pct}%)')" onmouseleave="hideTip()" />`;
+  });
+  paths.push(`<circle cx="100" cy="100" r="36" fill="#fff" />`);
+  paths.push(`<text x="100" y="98" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="20" font-weight="800" fill="#0B1F3A">${ITEMS.length}</text>`);
+  paths.push(`<text x="100" y="114" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#64748B">ELEMEN</text>`);
+  svg.innerHTML = paths.join('');
+  legend.innerHTML = segments.map(seg => {
+    const displayVal = pieMode === 'status' ? seg.value : (seg.raw ?? 0);
+    const base = pieMode === 'status' ? ITEMS.length : ITEMS.filter(i => i.kri === seg.key).length;
+    const pct = base ? Math.round((displayVal / base) * 100) : 0;
+    const isActive = activeFilter && activeFilter.type === seg.filterType && activeFilter.value === seg.key;
+    return `
+      <div class="legend-item ${isActive ? 'active-filter' : ''}" onclick="toggleFilter('${seg.filterType}','${seg.key}')">
+        <div class="legend-top"><span><i class="dot" style="background:${seg.color}"></i>${seg.label}</span><strong>${displayVal}${pieMode==='status'?'':'/'+base} <span style="color:var(--muted);font-weight:500;">(${pct}%)</span></strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${seg.color}"></div></div>
+      </div>`;
+  }).join('');
+  window.moveTip = (e, text) => { tooltip.textContent = text; tooltip.style.display = 'block'; tooltip.style.left = (e.clientX + 14) + 'px'; tooltip.style.top = (e.clientY + 14) + 'px'; };
+  window.hideTip = () => { tooltip.style.display = 'none'; };
+}
+
+function renderStats() {
+  let ok = 0, warn = 0, bad = 0, na = 0, filled = 0;
+  ITEMS.forEach(i => { const st = state.records[i.id]?.status || ''; if (st === 'Lengkap') ok++; else if (st === 'Perlu Revisi') warn++; else if (st === 'Belum Ada') bad++; else if (st === 'N/A') na++; if (st) filled++; });
+  const activeTotal = ITEMS.length - na;
+  const pct = activeTotal ? Math.round((ok / activeTotal) * 100) : 0;
+  const circ = 2 * Math.PI * 58;
+  document.getElementById('donutArc').style.strokeDashoffset = circ - (pct / 100) * circ;
+  document.getElementById('donutPct').textContent = pct + '%';
+  document.getElementById('kpiOk').textContent = ok;
+  document.getElementById('kpiWarn').textContent = warn;
+  document.getElementById('kpiBad').textContent = bad;
+  document.getElementById('kpiActive').textContent = `${filled}/${ITEMS.length}`;
+}
+
+function renderReport() {
+  const m = state.meta;
+  const now = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' });
+  const s = computeSummary();
+  const activeTotal = s.total - s.na;
+  const pct = activeTotal ? Math.round((s.ok / activeTotal) * 100) : 0;
+  const cat = CATEGORIES[computeCategory(pct)];
+  const lines = [
+    'CHECKLIST KELENGKAPAN DOKUMEN AKREDITASI PROGRAM STUDI',
+    'Rujukan: LAM-PTKes Buku II 2026 (SK 044/SK/K/08.2026)',
+    `Dicetak: ${now}`,
+    `PS: ${m.namaPs || '-'} | UPPS: ${m.upps || '-'}`,
+    `Tahun Pengajuan: ${m.tahun || '-'} | Target: ${m.status || '-'}`,
+    `Koordinator GJM: ${m.gjm || '-'} | Tanggal Review: ${m.tanggal || '-'}`,
+    '================================================================',
+    `>> HASIL AKHIR: ${cat.label}  (${pct}%  |  ${s.ok}/${activeTotal} Lengkap)`,
+    `   Ambang: Baik \u2265${thresh.baik}% | Baik Sekali \u2265${thresh.baikSekali}% | Unggul \u2265${thresh.unggul}%`,
+    `   Rincian: ${s.ok} Lengkap | ${s.warn} Perlu Revisi | ${s.bad} Belum Ada | ${s.na} N/A | ${s.total - s.filled} Belum Dinilai`,
+    '================================================================'
+  ];
+  KRITERIA.forEach(k => {
+    const items = ITEMS.filter(i => i.kri === k.id);
+    const ok = items.filter(i => state.records[i.id]?.status === 'Lengkap').length;
+    lines.push('');
+    lines.push(`## KRITERIA ${k.id}. ${k.full.toUpperCase()} [${ok}/${items.length} Lengkap]`);
+    let curSub = '';
+    items.forEach(item => {
+      if (item.sub !== curSub) { lines.push(`-- ${item.sub} ${SUBCRITS[item.sub] || ''} --`); curSub = item.sub; }
+      const r = state.records[item.id] || { status: 'Belum Dinilai' };
+      lines.push(`  ${item.id} [${r.status || 'Belum Dinilai'}] ${item.q}`);
+      if (r.lokasi) lines.push(`      Lokasi: ${r.lokasi}`);
+      if (r.pic) lines.push(`      PIC: ${r.pic}`);
+      if (r.note) lines.push(`      Catatan: ${r.note}`);
+    });
+  });
+  document.getElementById('reportPreview').textContent = lines.join('\n');
+}
+
+function copyReport() { const text = document.getElementById('reportPreview').textContent; navigator.clipboard?.writeText(text).then(() => showToast('Ringkasan disalin ke clipboard.'), () => showToast('Gagal menyalin.')); }
+function exportJSON() {
+  const s = computeSummary();
+  const activeTotal = s.total - s.na;
+  const pct = activeTotal ? Math.round((s.ok / activeTotal) * 100) : 0;
+  const cat = CATEGORIES[computeCategory(pct)];
+  const payload = {
+    meta: state.meta, exported_at: new Date().toISOString(),
+    rujukan: 'LAM-PTKes Buku II 2026 (SK 044/SK/K/08.2026) - D-III Keperawatan',
+    hasil_akhir: {
+      kategori: cat.label,
+      persentase_kesiapan: pct,
+      ambang_batas: thresh,
+      rincian: s
+    },
+    total_elemen: ITEMS.length,
+    records: ITEMS.map(item => ({
+      id: item.id, kriteria: item.kri, sub_kriteria: item.sub, sub_title: SUBCRITS[item.sub],
+      elemen_utama: item.q, pemenuhan: item.p,
+      status: state.records[item.id]?.status || 'Belum Dinilai',
+      lokasi_dokumen: state.records[item.id]?.lokasi || '',
+      pic: state.records[item.id]?.pic || '',
+      catatan: state.records[item.id]?.note || ''
+    }))
+  };
+  const text = JSON.stringify(payload, null, 2);
+  navigator.clipboard?.writeText(text).then(() => showToast('JSON disalin ke clipboard.'), () => showToast('Gagal menyalin JSON.'));
+}
+// ========== Kategori Hasil Akhir ==========
+const THRESH_KEY = 'akreditasi_thresholds_v1';
+const DEFAULT_THRESH = { baik: 50, baikSekali: 70, unggul: 85 };
+
+function loadThresholds() {
+  try { const t = JSON.parse(localStorage.getItem(THRESH_KEY) || 'null'); return t || { ...DEFAULT_THRESH }; }
+  catch { return { ...DEFAULT_THRESH }; }
+}
+function saveThresholds(t) { try { localStorage.setItem(THRESH_KEY, JSON.stringify(t)); } catch {} }
+
+let thresh = loadThresholds();
+
+const CATEGORIES = {
+  'unggul':     { label: 'UNGGUL',               cls: 'cat-unggul',     trophy: '\uD83C\uDFC6', sub: 'Dokumen sangat lengkap dan siap untuk pengajuan Status Terakreditasi Unggul. Kinerja prodi melampaui standar minimum.' },
+  'baiksekali': { label: 'BAIK SEKALI',          cls: 'cat-baiksekali', trophy: '\uD83E\uDD47', sub: 'Dokumen lengkap, siap diajukan untuk Status Terakreditasi. Pertimbangkan penguatan di elemen Perlu Revisi untuk raih Unggul.' },
+  'baik':       { label: 'BAIK',                 cls: 'cat-baik',       trophy: '\u2705',       sub: 'Dokumen sudah memenuhi standar dasar. Pertimbangkan tambahkan bukti pendukung sebelum pengajuan akreditasi.' },
+  'belum':      { label: 'BELUM MEMENUHI',       cls: 'cat-belum',      trophy: '\uD83D\uDCDD', sub: 'Dokumen belum mencapai ambang standar Baik. Lengkapi elemen-elemen dengan status Belum Ada atau Perlu Revisi.' }
+};
+
+function computeCategory(pct) {
+  if (pct >= thresh.unggul) return 'unggul';
+  if (pct >= thresh.baikSekali) return 'baiksekali';
+  if (pct >= thresh.baik) return 'baik';
+  return 'belum';
+}
+
+function renderResultCard() {
+  const s = computeSummary();
+  const activeTotal = s.total - s.na;
+  const pct = activeTotal ? Math.round((s.ok / activeTotal) * 100) : 0;
+  const cat = computeCategory(pct);
+  const info = CATEGORIES[cat];
+  const card = document.getElementById('resultCard');
+  card.className = 'result-card ' + info.cls;
+  document.getElementById('resultTrophy').textContent = info.trophy;
+  document.getElementById('resultCategory').textContent = info.label;
+  document.getElementById('resultSub').textContent = info.sub;
+  document.getElementById('resultPct').textContent = pct;
+  document.getElementById('resultBarFill').style.width = pct + '%';
+  document.getElementById('resultNote').textContent =
+    `Ambang batas: Baik \u2265${thresh.baik}%, Baik Sekali \u2265${thresh.baikSekali}%, Unggul \u2265${thresh.unggul}% \u2022 ${s.ok}/${activeTotal} elemen Lengkap (N/A dikecualikan)`;
+  // Draw threshold ticks on bar
+  const ticks = document.getElementById('resultBarTicks');
+  ticks.innerHTML = [
+    { v: thresh.baik,       label: 'Baik' },
+    { v: thresh.baikSekali, label: 'Baik Sekali' },
+    { v: thresh.unggul,     label: 'Unggul' }
+  ].map(t => `
+    <div class="result-tick" style="left:${t.v}%;"></div>
+    <div class="result-tick-label" style="left:${t.v}%;">${t.label} ${t.v}%</div>
+  `).join('');
+}
+
+function openThresholdModal() {
+  document.getElementById('thUnggul').value = thresh.unggul;
+  document.getElementById('thBaikSekali').value = thresh.baikSekali;
+  document.getElementById('thBaik').value = thresh.baik;
+  document.getElementById('thRangeU').textContent = thresh.unggul;
+  document.getElementById('thRangeBS').textContent = thresh.baikSekali;
+  document.getElementById('thRangeB').textContent = thresh.baik;
+  document.getElementById('thresholdModal').classList.add('open');
+}
+function closeThresholdModal() { document.getElementById('thresholdModal').classList.remove('open'); }
+function resetThreshold() {
+  thresh = { ...DEFAULT_THRESH };
+  saveThresholds(thresh);
+  document.getElementById('thUnggul').value = thresh.unggul;
+  document.getElementById('thBaikSekali').value = thresh.baikSekali;
+  document.getElementById('thBaik').value = thresh.baik;
+  renderResultCard();
+  showToast('Ambang batas dikembalikan ke default.');
+}
+function saveThreshold() {
+  const u = parseInt(document.getElementById('thUnggul').value, 10);
+  const bs = parseInt(document.getElementById('thBaikSekali').value, 10);
+  const b = parseInt(document.getElementById('thBaik').value, 10);
+  if (isNaN(u) || isNaN(bs) || isNaN(b)) { showToast('Semua ambang harus angka 1\u2013100.'); return; }
+  if (!(b < bs && bs < u)) { showToast('Urutan harus: Baik < Baik Sekali < Unggul.'); return; }
+  if (b < 1 || u > 100) { showToast('Rentang valid: 1\u2013100.'); return; }
+  thresh = { baik: b, baikSekali: bs, unggul: u };
+  saveThresholds(thresh);
+  closeThresholdModal();
+  renderResultCard();
+  showToast('Ambang batas diperbarui.');
+}
+
+// ========== Snapshot & History ==========
+const SNAP_KEY = 'akreditasi_snapshots_v1';
+const SNAP_MAX = 50;
+
+function loadSnapshots() { try { return JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); } catch { return []; } }
+function saveSnapshotsToStorage(snaps) {
+  try { localStorage.setItem(SNAP_KEY, JSON.stringify(snaps)); return true; }
+  catch(e) { showToast('Gagal simpan: storage penuh. Hapus snapshot lama.'); return false; }
+}
+
+const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function formatDateID(iso) {
+  const d = new Date(iso);
+  const pad = n => String(n).padStart(2,'0');
+  return `${DAYS_ID[d.getDay()]}, ${d.getDate()} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()} • ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} WIB`;
+}
+
+function computeSummary() {
+  let ok=0, warn=0, bad=0, na=0, filled=0;
+  ITEMS.forEach(i => {
+    const st = state.records[i.id]?.status || '';
+    if (st === 'Lengkap') ok++;
+    else if (st === 'Perlu Revisi') warn++;
+    else if (st === 'Belum Ada') bad++;
+    else if (st === 'N/A') na++;
+    if (st) filled++;
+  });
+  return { ok, warn, bad, na, filled, total: ITEMS.length };
+}
+
+function createSnapshot(label) {
+  const fileCount = {};
+  let totalFiles = 0;
+  Object.keys(filesIndex).forEach(id => {
+    fileCount[id] = filesIndex[id].length;
+    totalFiles += filesIndex[id].length;
+  });
+  const snap = {
+    id: 'snap_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    createdAt: new Date().toISOString(),
+    label: (label || '').trim(),
+    meta: JSON.parse(JSON.stringify(state.meta)),
+    records: JSON.parse(JSON.stringify(state.records)),
+    fileCount,
+    totalFiles,
+    summary: computeSummary()
+  };
+  const snaps = loadSnapshots();
+  snaps.unshift(snap);
+  if (snaps.length > SNAP_MAX) snaps.length = SNAP_MAX;
+  return saveSnapshotsToStorage(snaps) ? snap : null;
+}
+
+function openSaveModal() {
+  document.getElementById('snapLabelInput').value = '';
+  document.getElementById('saveModal').classList.add('open');
+  setTimeout(() => document.getElementById('snapLabelInput').focus(), 100);
+}
+function closeSaveModal() { document.getElementById('saveModal').classList.remove('open'); }
+function confirmSaveSnapshot() {
+  const label = document.getElementById('snapLabelInput').value;
+  const snap = createSnapshot(label);
+  closeSaveModal();
+  if (snap) showToast(`Snapshot disimpan: ${formatDateID(snap.createdAt)}`);
+}
+
+function openHistoryModal() {
+  renderHistoryList();
+  document.getElementById('historyModal').classList.add('open');
+}
+function closeHistoryModal() { document.getElementById('historyModal').classList.remove('open'); }
+
+function renderHistoryList() {
+  const list = document.getElementById('historyList');
+  const snaps = loadSnapshots();
+  if (!snaps.length) {
+    list.innerHTML = `<div class="empty-snap"><div class="ico">\uD83D\uDCDD</div>Belum ada snapshot. Klik "Simpan Snapshot" di atas untuk membuat titik simpan pertama.</div>`;
+    return;
+  }
+  list.innerHTML = snaps.map(s => {
+    const total = s.summary?.total || 93;
+    const filesPart = s.totalFiles ? `<span class="snap-stat files">\uD83D\uDCCE ${s.totalFiles} dokumen</span>` : '';
+    return `
+      <div class="snapshot-card">
+        <div class="snap-head">
+          <div>
+            <div class="snap-time"><span class="ico">\u23F0</span> ${formatDateID(s.createdAt)}</div>
+            <div class="snap-label ${s.label ? '' : 'empty'}">${s.label ? escHtml(s.label) : '(tanpa label)'}</div>
+          </div>
+        </div>
+        <div class="snap-summary">
+          <span class="snap-stat total">${s.summary?.filled || 0}/${total} terisi</span>
+          <span class="snap-stat ok">\u2713 ${s.summary?.ok || 0} Lengkap</span>
+          <span class="snap-stat warn">\u26A0 ${s.summary?.warn || 0} Revisi</span>
+          <span class="snap-stat bad">\u2715 ${s.summary?.bad || 0} Belum Ada</span>
+          ${filesPart}
+        </div>
+        <div class="snap-actions">
+          <button type="button" class="snap-btn primary" onclick="restoreSnapshot('${s.id}')">\uD83D\uDD04 Pulihkan</button>
+          <button type="button" class="snap-btn" onclick="exportSnapshotJSON('${s.id}')">\uD83D\uDCCB Salin JSON</button>
+          <button type="button" class="snap-btn danger" onclick="deleteSnapshot('${s.id}')">\u274C Hapus</button>
+        </div>
+        <div class="snap-id">${s.id}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function restoreSnapshot(id) {
+  const snaps = loadSnapshots();
+  const snap = snaps.find(s => s.id === id);
+  if (!snap) return;
+  const label = snap.label || formatDateID(snap.createdAt);
+  if (!confirm(`Pulihkan state ke snapshot:\n"${label}"\n\nSemua perubahan status, catatan, PIC, dan lokasi yang belum di-snapshot akan DIGANTI oleh isi snapshot.\n\nCATATAN: Dokumen (file PDF/Word/dll) di IndexedDB TIDAK ikut dipulihkan — tetap seperti sekarang. Snapshot hanya simpan metadata.\n\nLanjutkan?`)) return;
+  state.meta = JSON.parse(JSON.stringify(snap.meta));
+  state.records = JSON.parse(JSON.stringify(snap.records));
+  // Ensure all elements have records (in case snapshot is from older schema)
+  ITEMS.forEach(i => { if (!state.records[i.id]) state.records[i.id] = { status:'', note:'', lokasi:'', pic:'' }; });
+  saveState();
+  bindMeta();
+  renderAll();
+  closeHistoryModal();
+  showToast(`State dipulihkan ke snapshot ${formatDateID(snap.createdAt)}.`);
+}
+
+function deleteSnapshot(id) {
+  if (!confirm('Hapus snapshot ini permanen?')) return;
+  const snaps = loadSnapshots().filter(s => s.id !== id);
+  saveSnapshotsToStorage(snaps);
+  renderHistoryList();
+  showToast('Snapshot dihapus.');
+}
+
+function exportSnapshotJSON(id) {
+  const snap = loadSnapshots().find(s => s.id === id);
+  if (!snap) return;
+  const text = JSON.stringify(snap, null, 2);
+  navigator.clipboard?.writeText(text).then(
+    () => showToast('JSON snapshot disalin ke clipboard.'),
+    () => showToast('Gagal menyalin.')
+  );
+}
+
+function openResetModal() { document.getElementById('resetModal').classList.add('open'); }
+function closeResetModal() { document.getElementById('resetModal').classList.remove('open'); }
+async function confirmReset() {
+  state = defaultState(); saveState();
+  await clearAllFilesDB();
+  await refreshFilesIndex();
+  activeFilter = null; openDetails = {}; openPemenuhan = {};
+  bindMeta(); renderAll(); closeResetModal();
+  showToast('Semua data dan dokumen direset.');
+}
+function renderAll() { renderStats(); renderResultCard(); renderPie(); renderTabs(); renderPanels(); renderReport(); updateFilterBar(); }
+bindMeta();
+renderAll();
+// Load file index asynchronously, then re-render current panel
+refreshFilesIndex().then(() => renderPanel(activeTab)).catch(e => console.error('IndexedDB init failed', e));
+
+// Keyboard shortcuts: Ctrl+S = Snapshot, Ctrl+Shift+S = History
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (e.shiftKey) openHistoryModal();
+    else openSaveModal();
+  }
+  if (e.key === 'Escape') {
+    ['saveModal','historyModal','resetModal'].forEach(id => document.getElementById(id).classList.remove('open'));
+  }
+});
+</script>
+</body>
+</html>
